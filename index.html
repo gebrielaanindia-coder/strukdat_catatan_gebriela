@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangkuman Struktur Data — Gebriela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a0f12;
+    --bg2: #221318;
+    --bg3: #2d1a20;
+    --border: #4a2535;
+    --text: #f5e6eb;
+    --muted: #a07888;
+    --accent: #e8708a;
+    --accent2: #f4a0b5;
+    --green: #e08a78;
+    --amber: #f0b090;
+    --pink: #f080a0;
+    --teal: #e09090;
+    --coral: #cc6070;
+    --code-bg: #120a0d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+header {
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #221318 0%, #1a0f12 100%);
+    position: relative;
+    overflow: hidden;
+}
+header::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 200px;
+    background: radial-gradient(ellipse, rgba(232,112,138,0.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+header h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #f4a0b5, #e8708a, #cc6070);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.4rem;
+}
+header p { color: var(--muted); font-size: 0.95rem; }
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1.5rem 2rem;
+    justify-content: center;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.nav-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.nav-btn:hover { background: var(--bg); color: var(--text); border-color: #6a3548; }
+.nav-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.nav-btn .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.7; }
+
+main { max-width: 900px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+
+.page { display: none; }
+.page.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.page-header { margin-bottom: 2.5rem; }
+.page-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.8rem;
+}
+.page-header h2 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+.page-header .desc { color: var(--muted); font-size: 0.95rem; max-width: 600px; line-height: 1.7; }
+
+.section { margin-bottom: 2.5rem; }
+.section-title {
+    font-size: 1.05rem; font-weight: 600; color: var(--text);
+    margin-bottom: 1rem; padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.5rem;
+}
+.section-title::before {
+    content: ''; display: inline-block;
+    width: 3px; height: 1em; border-radius: 2px; background: var(--accent);
+}
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.2rem; }
+.card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text); }
+.card p { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+.info-box {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem; margin-bottom: 1.5rem;
+    font-size: 0.9rem; line-height: 1.7; color: var(--text);
+}
+.info-box.green  { border-left-color: var(--green); }
+.info-box.amber  { border-left-color: var(--amber); }
+.info-box.pink   { border-left-color: var(--pink); }
+.info-box.teal   { border-left-color: var(--teal); }
+.info-box.coral  { border-left-color: var(--coral); }
+
+.styled-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+.styled-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.9rem; color: var(--text); }
+.styled-list li::before { content: '▸'; color: var(--accent); flex-shrink: 0; margin-top: 0.05em; }
+
+.code-wrap { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 1.5rem; overflow: hidden; }
+.code-label {
+    background: var(--bg3); border-bottom: 1px solid var(--border);
+    padding: 0.45rem 1rem; font-size: 0.75rem; color: var(--muted);
+    font-family: 'JetBrains Mono', monospace; display: flex; align-items: center; gap: 0.5rem;
+}
+.code-label span { color: var(--accent); }
+pre {
+    padding: 1.2rem 1.25rem; overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem; line-height: 1.65; color: #e8d0d8; white-space: pre;
+}
+.kw  { color: #e896b8; }
+.fn  { color: #f0b4c4; }
+.str { color: #d4907a; }
+.cm  { color: #6a4050; font-style: italic; }
+.num { color: #f0a080; }
+
+.diagram { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; text-align: center; }
+.diagram-title { font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; font-family: 'JetBrains Mono', monospace; }
+
+.hash-table-vis { display: inline-flex; flex-direction: column; gap: 3px; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+.hash-row { display: flex; align-items: center; gap: 8px; }
+.hash-idx { width: 28px; color: var(--muted); text-align: right; }
+.hash-cell { background: var(--bg3); border: 1px solid var(--border); border-radius: 5px; padding: 0.3rem 0.7rem; min-width: 55px; color: var(--text); text-align: center; }
+.hash-cell.filled { background: rgba(232,112,138,0.1); border-color: var(--accent); color: var(--accent); }
+
+.ops-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.op-pill { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.8rem; font-size: 0.82rem; }
+.op-pill code { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 0.8rem; }
+.op-pill .op-desc { color: var(--muted); margin-left: 4px; font-size: 0.78rem; }
+
+.steps-box { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+.step-item { display: flex; align-items: flex-start; gap: 0.8rem; font-size: 0.88rem; }
+.step-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--bg3); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 700; color: var(--accent); flex-shrink: 0;
+}
+
+details { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 1rem; overflow: hidden; }
+summary { padding: 0.85rem 1.1rem; cursor: pointer; font-size: 0.88rem; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 0.6rem; list-style: none; user-select: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '＋'; margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+details[open] summary::after { content: '－'; }
+details > *:not(summary) { padding: 0 1.1rem 1.1rem; }
+details > .code-wrap { margin: 0 1.1rem 1.1rem; }
+
+.home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.home-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.4rem 1.3rem; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden;
+}
+.home-card:hover { border-color: #6a3548; transform: translateY(-2px); background: var(--bg3); }
+.home-card .hc-icon { font-size: 1.6rem; margin-bottom: 0.7rem; display: block; }
+.home-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+.home-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+.home-card .hc-badge { position: absolute; top: 1rem; right: 1rem; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.2rem 0.55rem; border-radius: 999px; }
+
+.badge-purple { background: rgba(232,112,138,0.15); color: var(--accent); }
+.badge-green  { background: rgba(224,138,120,0.13); color: var(--green); }
+.badge-teal   { background: rgba(224,144,144,0.13); color: var(--teal); }
+.badge-amber  { background: rgba(240,176,144,0.13); color: var(--amber); }
+.badge-pink   { background: rgba(240,128,160,0.15); color: var(--pink); }
+.badge-coral  { background: rgba(204,96,112,0.15);  color: var(--coral); }
+.badge-violet { background: rgba(244,160,181,0.15); color: var(--accent2); }
+
+footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+
+@media (max-width: 600px) {
+    header h1 { font-size: 1.7rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+    nav { padding: 1rem; }
+    .nav-btn { font-size: 0.75rem; padding: 0.4rem 0.8rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Struktur Data</h1>
+  <p>Rangkuman Materi · Gebriela</p>
+</header>
+
+<nav id="main-nav">
+  <button class="nav-btn active" onclick="showPage('home')" data-page="home"><span class="dot"></span> Home</button>
+  <button class="nav-btn" onclick="showPage('stack')" data-page="stack"><span class="dot"></span> Stack</button>
+  <button class="nav-btn" onclick="showPage('queue')" data-page="queue"><span class="dot"></span> Queue</button>
+  <button class="nav-btn" onclick="showPage('infix')" data-page="infix"><span class="dot"></span> Infix/Prefix/Postfix</button>
+  <button class="nav-btn" onclick="showPage('sorting')" data-page="sorting"><span class="dot"></span> Sorting</button>
+  <button class="nav-btn" onclick="showPage('searching')" data-page="searching"><span class="dot"></span> Searching</button>
+  <button class="nav-btn" onclick="showPage('hashing')" data-page="hashing"><span class="dot"></span> Hashing</button>
+  <button class="nav-btn" onclick="showPage('mergesort')" data-page="mergesort"><span class="dot"></span> Merge Sort</button>
+  <button class="nav-btn" onclick="showPage('quicksort')" data-page="quicksort"><span class="dot"></span> Quick Sort</button>
+  <button class="nav-btn" onclick="showPage('counting')" data-page="counting"><span class="dot"></span> Counting Sort</button>
+  <button class="nav-btn" onclick="showPage('linkedlist')" data-page="linkedlist"><span class="dot"></span> Linked List</button>
+  <button class="nav-btn" onclick="showPage('tree')" data-page="tree"><span class="dot"></span> Tree</button>
+</nav>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<div class="page active" id="page-home">
+  <div class="page-header">
+    <div class="page-badge badge-purple">Rangkuman</div>
+    <h2>Struktur Data</h2>
+    <p class="desc">Cara programmer merepresentasikan dan mengorganisir data agar masalah bisa diselesaikan secara efisien. Pilih topik di bawah untuk mulai belajar.</p>
+  </div>
+  <div class="info-box">
+    <strong>Linear Structure</strong> — Struktur data sederhana dengan dua ujung (left-right, front-rear, atau top-bottom). Terdiri dari <strong>Stacks</strong>, <strong>Queues</strong>, dan <strong>Lists</strong>. Ketiga jenis ini berbeda dalam penambahan atau penghapusan suatu data.
+  </div>
+  <div class="home-grid">
+    <div class="home-card" onclick="showPage('stack')"><span class="hc-icon">📚</span><span class="hc-badge badge-purple">LIFO</span><h3>Stack</h3><p>Push &amp; pop dari satu ujung (top). Last In First Out.</p></div>
+    <div class="home-card" onclick="showPage('queue')"><span class="hc-icon">🎫</span><span class="hc-badge badge-green">FIFO</span><h3>Queue</h3><p>Masuk dari belakang, keluar dari depan.</p></div>
+    <div class="home-card" onclick="showPage('infix')"><span class="hc-icon">🧮</span><span class="hc-badge badge-teal">Expr</span><h3>Infix / Prefix / Postfix</h3><p>Konversi ekspresi aritmatik menggunakan stack.</p></div>
+    <div class="home-card" onclick="showPage('sorting')"><span class="hc-icon">🔢</span><span class="hc-badge badge-amber">Sort</span><h3>Sorting</h3><p>Bubble, Selection, Insertion sort asc/desc.</p></div>
+    <div class="home-card" onclick="showPage('searching')"><span class="hc-icon">🔍</span><span class="hc-badge badge-pink">Search</span><h3>Searching</h3><p>Linear search dan binary search.</p></div>
+    <div class="home-card" onclick="showPage('hashing')"><span class="hc-icon">🗂️</span><span class="hc-badge badge-coral">Hash</span><h3>Hashing</h3><p>Hash function, collision, chaining, probing.</p></div>
+    <div class="home-card" onclick="showPage('mergesort')"><span class="hc-icon">⚡</span><span class="hc-badge badge-violet">O(n log n)</span><h3>Merge Sort</h3><p>Divide and conquer — bagi, urutkan, gabung.</p></div>
+    <div class="home-card" onclick="showPage('quicksort')"><span class="hc-icon">🚀</span><span class="hc-badge badge-violet">Pivot</span><h3>Quick Sort</h3><p>Pilih pivot, partition kiri-kanan, rekursif.</p></div>
+    <div class="home-card" onclick="showPage('counting')"><span class="hc-icon">🔢</span><span class="hc-badge badge-teal">Count</span><h3>Counting Sort</h3><p>Hitung frekuensi, tanpa perbandingan elemen.</p></div>
+    <div class="home-card" onclick="showPage('linkedlist')"><span class="hc-icon">🔗</span><span class="hc-badge badge-green">Node</span><h3>Linked List</h3><p>Node saling terhubung dengan pointer.</p></div>
+    <div class="home-card" onclick="showPage('tree')"><span class="hc-icon">🌳</span><span class="hc-badge badge-amber">BST</span><h3>Tree</h3><p>Hierarki node: Binary Tree, traversal.</p></div>
+  </div>
+</div>
+
+<!-- ============ STACK ============ -->
+<div class="page" id="page-stack">
+  <div class="page-header">
+    <div class="page-badge badge-purple">Linear Structure</div>
+    <h2>Stack</h2>
+    <p class="desc">Struktur data dimana penambahan dan penghapusan hanya dilakukan di satu ujung (top). Konsep: <strong>LIFO — Last In First Out</strong>.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Visualisasi Stack</div>
+    <div class="diagram">
+      <div style="display:flex;align-items:flex-start;gap:3rem;justify-content:center;flex-wrap:wrap;">
+        <div>
+          <div class="diagram-title">Ilustrasi Stack (Tumpukan)</div>
+          <svg width="200" height="240" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+            <!-- Stack box outline -->
+            <rect x="40" y="20" width="120" height="200" rx="4" fill="none" stroke="#2a2f3e" stroke-width="1.5"/>
+            <!-- TOP item -->
+            <rect x="45" y="25" width="110" height="40" rx="3" fill="rgba(108,127,255,0.15)" stroke="#6c7fff" stroke-width="1.5"/>
+            <text x="85" y="48" fill="#6c7fff" font-family="JetBrains Mono" font-size="13">56</text>
+            <text x="115" y="42" fill="#6c7fff" font-family="JetBrains Mono" font-size="9">← TOP</text>
+            <!-- item 2 -->
+            <rect x="45" y="68" width="110" height="40" rx="3" fill="#1a1e28" stroke="#2a2f3e" stroke-width="1"/>
+            <text x="85" y="91" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13">23</text>
+            <!-- item 3 -->
+            <rect x="45" y="111" width="110" height="40" rx="3" fill="#1a1e28" stroke="#2a2f3e" stroke-width="1"/>
+            <text x="85" y="134" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13">100</text>
+            <!-- bottom label -->
+            <text x="85" y="230" fill="#7a8099" font-family="JetBrains Mono" font-size="9">BOTTOM</text>
+            <!-- push arrow -->
+            <text x="165" y="47" fill="#6c7fff" font-family="Space Grotesk" font-size="9">push↓</text>
+            <!-- pop arrow -->
+            <text x="165" y="65" fill="#fb7185" font-family="Space Grotesk" font-size="9">pop↑</text>
+          </svg>
+        </div>
+        <div style="font-size:0.83rem;color:var(--muted);text-align:left;line-height:2.2;margin-top:3rem;">
+          <div>push(100) → [100]</div>
+          <div>push(23) &nbsp;→ [100, 23]</div>
+          <div>push(34) → [100, 23, 34]</div>
+          <div>pop() &nbsp;&nbsp;&nbsp;→ [100, 23]</div>
+          <div>push(56) → [100, 23, 56]</div>
+          <div style="margin-top:0.8rem;color:var(--accent);">pop() → 56</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Contoh Nyata</div>
+    <div class="info-box">
+      🗂️ <strong>Tumpukan buku</strong> — Buku yang ditambahkan terakhir berada di atas dan harus diambil duluan. Tidak bisa ambil buku paling bawah tanpa mengangkat yang di atas. Begitu juga ketika terdapat penambahan buku baru, maka buku baru ini akan berada di posisi paling atas.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Operasi Dasar</div>
+    <div class="ops-row">
+      <div class="op-pill"><code>stack()</code><span class="op-desc">— buat stack kosong</span></div>
+      <div class="op-pill"><code>push(data)</code><span class="op-desc">— tambah di top</span></div>
+      <div class="op-pill"><code>pop()</code><span class="op-desc">— hapus dari top</span></div>
+      <div class="op-pill"><code>peek()</code><span class="op-desc">— lihat nilai top</span></div>
+      <div class="op-pill"><code>isEmpty()</code><span class="op-desc">— cek kosong</span></div>
+      <div class="op-pill"><code>size()</code><span class="op-desc">— jumlah elemen</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Implementasi Dasar</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — stack_dasar.py</div>
+      <pre><span class="kw">def</span> <span class="fn">stack</span>():
+    <span class="kw">return</span> []
+
+<span class="kw">def</span> <span class="fn">isEmpty</span>(s):
+    <span class="kw">return</span> len(s) == <span class="num">0</span>
+
+<span class="kw">def</span> <span class="fn">push</span>(s, data):
+    s.append(data)
+
+<span class="kw">def</span> <span class="fn">pop</span>(s):
+    <span class="kw">if not</span> isEmpty(s):
+        <span class="kw">return</span> s.pop()
+
+<span class="kw">def</span> <span class="fn">main</span>():
+    data = stack()
+    isEmpty(data)
+    push(data, <span class="num">100</span>)
+    push(data, <span class="num">23</span>)
+    push(data, <span class="num">34</span>)
+    pop(data)
+    push(data, <span class="num">56</span>)
+    pop(data)
+    print(data)
+
+main()</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Latihan - 1: Reverse Word</div>
+    <div class="info-box teal">
+      Buat function untuk <strong>reverse word</strong> dengan menggunakan konsep stacks. Misalkan kata <code>'stacks'</code> menjadi <code>'skcats'</code>.
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — reverse_word.py</div>
+      <pre><span class="kw">def</span> <span class="fn">reverseWord</span>(word):
+    dataStack = stack()
+    <span class="kw">for</span> ch <span class="kw">in</span> word:
+        push(dataStack, ch)
+    temp = <span class="str">''</span>
+    <span class="kw">while not</span>(isEmpty(dataStack)):
+        temp = temp + pop(dataStack)
+    <span class="kw">return</span> temp
+
+print(reverseWord(<span class="str">"stacks"</span>))  <span class="cm"># skcats</span>
+print(reverseWord(<span class="str">"aku"</span>))     <span class="cm"># uka</span></pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Implementasi: Delimiter Matching</div>
+    <div class="info-box teal">
+      <strong>Contoh:</strong> P = 5 x (4 + 5) / ((3 + 2) x (10 - 8))<br>
+      Diperlukan algoritma untuk pemeriksaan <strong>parentheses</strong> / delimiter: <code>{ }</code>, <code>[ ]</code>, <code>( )</code>.
+    </div>
+    <div class="diagram">
+      <div class="diagram-title">Algoritma Delimiter Matching</div>
+      <div class="steps-box">
+        <div class="step-item"><div class="step-num">1</div><div>Baca setiap karakter dalam string matematika</div></div>
+        <div class="step-item"><div class="step-num">2</div><div>Jika karakter adalah <strong>kurung buka</strong> → push ke stack</div></div>
+        <div class="step-item"><div class="step-num">3</div><div>Jika karakter adalah <strong>kurung tutup</strong>: jika stack empty → kelebihan kurung tutup; jika tidak → pop dan cocokkan</div></div>
+        <div class="step-item"><div class="step-num">4</div><div>Setelah selesai, jika stack masih terisi → kelebihan kurung buka</div></div>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — parentheses_check.py</div>
+      <pre><span class="kw">def</span> <span class="fn">checkParentheses</span>(strMat):
+    data = stack()
+    <span class="kw">for</span> ch <span class="kw">in</span> strMat:
+        <span class="kw">if</span> ch == <span class="str">'('</span>:
+            push(data, ch)
+        <span class="kw">elif</span> ch == <span class="str">')'</span>:
+            <span class="kw">if</span> isEmpty(data):
+                <span class="kw">return</span> <span class="str">'kelebihan kurung tutup'</span>
+            <span class="kw">else</span>:
+                pop(data)
+    <span class="kw">if</span> isEmpty(data):
+        <span class="kw">return</span> <span class="kw">True</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="str">'Kelebihan kurung buka'</span>
+
+checkParentheses(<span class="str">'5 x (4 + 5) / (3 + 2) x (10 - 8))'</span>)</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — parentheses_check_all.py (semua jenis kurung)</div>
+      <pre><span class="kw">def</span> <span class="fn">parenthesesCheck</span>(strMath):
+    kurung = {<span class="str">')'</span>:<span class="str">'('</span>, <span class="str">'}'</span>:<span class="str">'{'</span>, <span class="str">']'</span>:<span class="str">'['</span>}
+    kurungBuka = kurung.values()
+    kurungTutup = kurung.keys()
+    temp = stack()
+    matched = <span class="kw">True</span>
+    <span class="kw">for</span> ch <span class="kw">in</span> strMath:
+        <span class="kw">if</span> ch <span class="kw">in</span> kurungBuka:
+            push(temp, ch)
+        <span class="kw">if</span> ch <span class="kw">in</span> kurungTutup:
+            <span class="kw">if</span> isEmpty(temp):
+                <span class="kw">return</span> <span class="str">'Kelebihan kurung Tutup'</span>
+            <span class="kw">else</span>:
+                tempKurung = pop(temp)
+                <span class="kw">if</span> tempKurung == kurung[ch]:
+                    matched = matched <span class="kw">and True</span>
+                <span class="kw">else</span>:
+                    matched = matched <span class="kw">and False</span>
+    <span class="kw">if not</span>(isEmpty(temp)):
+        <span class="kw">return</span> <span class="str">'Kelebihan Kurung Buka'</span>
+    <span class="kw">if</span> matched == <span class="kw">True</span>:
+        <span class="kw">return</span> <span class="str">'OK'</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="str">'Tidak Cocok kurungnya'</span>
+
+parenthesesCheck(<span class="str">'[5 x (4 + 5)} / (3 + 2) x (10 - 8)'</span>)</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — parantheses_check_v2.py</div>
+      <pre><span class="kw">def</span> <span class="fn">paranthesesCheck</span>(strMath):
+    operandStack = stack()
+    lenMath = len(strMath)
+    openOperand = <span class="str">'({['</span>
+    closeOperand = <span class="str">')}]'</span>
+    i = <span class="num">0</span>
+    Matched = <span class="kw">True</span>
+    <span class="kw">while</span> i &lt; (lenMath):
+        <span class="kw">if</span> strMath[i] <span class="kw">in</span> openOperand:
+            push(operandStack, strMath[i])
+        <span class="kw">elif</span> strMath[i] <span class="kw">in</span> closeOperand:
+            <span class="kw">if not</span> (isEmpty(operandStack)):
+                top = pop(operandStack)
+                <span class="kw">if</span> openOperand.index(top) == closeOperand.index(strMath[i]):
+                    Matched = Matched <span class="kw">and True</span>
+                <span class="kw">else</span>:
+                    Matched = Matched <span class="kw">and False</span>
+                    print(<span class="str">'Kurung Buka dan Kurung Tutup tidak Cocok'</span>)
+            <span class="kw">else</span>:
+                Matched = Matched <span class="kw">and False</span>
+                print(<span class="str">'Jumlah Kurung Tutup lebih banyak'</span>)
+        i = i + <span class="num">1</span>
+    <span class="kw">if not</span>(isEmpty(operandStack)):
+        Matched = <span class="kw">False</span>
+        print(<span class="str">'Jumlah Kurung Buka Lebih banyak'</span>)
+    <span class="kw">return</span>(Matched)
+
+a = <span class="str">'5 x (4 + 5) / ((3 + 2) x (10 - 8)'</span>
+isMatched = paranthesesCheck(a)
+print(isMatched)</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Implementasi: Konversi Desimal ke Biner</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — convert_binary.py</div>
+      <pre><span class="kw">def</span> <span class="fn">stack</span>():
+    <span class="kw">return</span> []
+
+<span class="kw">def</span> <span class="fn">push</span>(s, data):
+    s.append(data)
+
+<span class="kw">def</span> <span class="fn">pop</span>(s):
+    <span class="kw">return</span> s.pop()
+
+<span class="kw">def</span> <span class="fn">isEmpty</span>(s):
+    <span class="kw">return</span> s == []
+
+<span class="kw">def</span> <span class="fn">size</span>(s):
+    <span class="kw">return</span> len(s)
+
+<span class="kw">def</span> <span class="fn">convertBinary</span>(num):
+    temp = stack()
+    divNum = num
+    <span class="kw">while</span> divNum &gt; <span class="num">0</span>:
+        push(temp, divNum % <span class="num">2</span>)
+        divNum = divNum // <span class="num">2</span>
+    tempStr = <span class="str">''</span>
+    <span class="kw">for</span> i <span class="kw">in</span> range(size(temp)):
+        tempStr = tempStr + str(pop(temp))
+    <span class="kw">return</span> tempStr
+
+print(convertBinary(<span class="num">25</span>))</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✏️ Contoh Soal</div>
+    <details>
+      <summary>1. Buat program stack sederhana (push, pop, tampilkan isi)</summary>
+      <div class="code-wrap">
+        <div class="code-label">🐍 <span>python</span></div>
+        <pre>stack = []
+
+<span class="cm"># Push</span>
+stack.append(<span class="num">10</span>)
+stack.append(<span class="num">20</span>)
+stack.append(<span class="num">30</span>)
+
+print(<span class="str">"Isi stack :"</span>, stack)
+
+<span class="cm"># Pop</span>
+stack.pop()
+
+print(<span class="str">"Stack setelah pop :"</span>, stack)</pre>
+      </div>
+    </details>
+    <details>
+      <summary>2. Stack dengan data "A", "B", "C" — hapus 1, tampilkan</summary>
+      <div class="code-wrap">
+        <div class="code-label">🐍 <span>python</span></div>
+        <pre>stack = []
+
+stack.append(<span class="str">"A"</span>)
+stack.append(<span class="str">"B"</span>)
+stack.append(<span class="str">"C"</span>)
+
+print(<span class="str">"Stack awal :"</span>, stack)
+
+stack.pop()
+
+print(<span class="str">"Stack setelah pop :"</span>, stack)</pre>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ QUEUE ============ -->
+<div class="page" id="page-queue">
+  <div class="page-header">
+    <div class="page-badge badge-green">Linear Structure</div>
+    <h2>Queue</h2>
+    <p class="desc">Struktur data yang menggunakan prinsip <strong>FIFO — First In First Out</strong>. Data yang masuk pertama akan keluar pertama.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Visualisasi Queue</div>
+    <div class="diagram">
+      <div class="diagram-title">Ilustrasi Antrian (Queue)</div>
+      <svg width="480" height="130" viewBox="0 0 480 130" xmlns="http://www.w3.org/2000/svg">
+        <!-- ENQUEUE arrow -->
+        <text x="10" y="70" fill="#fbbf24" font-family="Space Grotesk" font-size="11" font-weight="600">ENQUEUE</text>
+        <text x="10" y="84" fill="#fbbf24" font-family="Space Grotesk" font-size="10">(masuk)</text>
+        <line x1="75" y1="65" x2="100" y2="65" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+        <!-- Queue box -->
+        <rect x="100" y="30" width="280" height="70" rx="6" fill="none" stroke="#2a2f3e" stroke-width="1.5"/>
+        <!-- Items -->
+        <!-- REAR item -->
+        <rect x="106" y="36" width="62" height="58" rx="3" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="125" y="68" fill="#fbbf24" font-family="JetBrains Mono" font-size="13" font-weight="600">30</text>
+        <text x="116" y="85" fill="#fbbf24" font-family="JetBrains Mono" font-size="8">REAR</text>
+        <!-- item 2 -->
+        <rect x="171" y="36" width="62" height="58" rx="3" fill="#1a1e28" stroke="#2a2f3e" stroke-width="1"/>
+        <text x="190" y="68" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13">20</text>
+        <!-- FRONT item -->
+        <rect x="236" y="36" width="62" height="58" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="255" y="68" fill="#34d399" font-family="JetBrains Mono" font-size="13" font-weight="600">10</text>
+        <text x="248" y="85" fill="#34d399" font-family="JetBrains Mono" font-size="8">FRONT</text>
+        <!-- empty slots -->
+        <rect x="301" y="36" width="62" height="58" rx="3" fill="#13161e" stroke="#2a2f3e" stroke-dasharray="4,2" stroke-width="1"/>
+        <text x="318" y="68" fill="#2a2f3e" font-family="JetBrains Mono" font-size="13">—</text>
+        <!-- DEQUEUE arrow -->
+        <line x1="385" y1="65" x2="410" y2="65" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+        <text x="415" y="62" fill="#34d399" font-family="Space Grotesk" font-size="11" font-weight="600">DEQUEUE</text>
+        <text x="415" y="76" fill="#34d399" font-family="Space Grotesk" font-size="10">(keluar)</text>
+        <defs>
+          <marker id="arrowAmber" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L6,3 z" fill="#fbbf24"/>
+          </marker>
+          <marker id="arrowGreen" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L6,3 z" fill="#34d399"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Contoh Nyata</div>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">🏪</div><h4>Antrian Kasir</h4><p>Pembeli yang datang pertama dilayani lebih dulu.</p></div>
+      <div class="card"><div class="card-icon">🖨️</div><h4>Antrian Printer</h4><p>Dokumen yang dikirim pertama dicetak lebih dahulu.</p></div>
+      <div class="card"><div class="card-icon">🎟️</div><h4>Antrian Tiket</h4><p>Pembeli pertama mendapat pelayanan duluan.</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Operasi pada Queues</div>
+    <div class="ops-row">
+      <div class="op-pill"><code>queue()</code><span class="op-desc">— buat queue kosong</span></div>
+      <div class="op-pill"><code>enqueue(data)</code><span class="op-desc">— tambah data baru</span></div>
+      <div class="op-pill"><code>dequeue()</code><span class="op-desc">— hapus data terdepan</span></div>
+      <div class="op-pill"><code>isEmpty()</code><span class="op-desc">— cek kosong</span></div>
+      <div class="op-pill"><code>size()</code><span class="op-desc">— jumlah data</span></div>
+      <div class="op-pill"><code>rear()</code><span class="op-desc">— lihat data paling belakang</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Implementasi Dasar Queue</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — queue_dasar.py</div>
+      <pre>queue = []
+
+<span class="kw">def</span> <span class="fn">enqueue</span>(data):
+    queue.append(data)
+    print(data, <span class="str">"ditambahkan"</span>)
+
+<span class="kw">def</span> <span class="fn">dequeue</span>():
+    <span class="kw">if</span> len(queue) == <span class="num">0</span>:
+        print(<span class="str">"Queue kosong"</span>)
+    <span class="kw">else</span>:
+        keluar = queue.pop(<span class="num">0</span>)
+        print(keluar, <span class="str">"dihapus"</span>)
+
+<span class="kw">def</span> <span class="fn">front</span>():
+    <span class="kw">if</span> len(queue) == <span class="num">0</span>:
+        print(<span class="str">"Queue kosong"</span>)
+    <span class="kw">else</span>:
+        print(<span class="str">"Front:"</span>, queue[<span class="num">0</span>])
+
+<span class="kw">def</span> <span class="fn">rear</span>():
+    <span class="kw">if</span> len(queue) == <span class="num">0</span>:
+        print(<span class="str">"Queue kosong"</span>)
+    <span class="kw">else</span>:
+        print(<span class="str">"Rear:"</span>, queue[-<span class="num">1</span>])
+
+<span class="kw">def</span> <span class="fn">isEmpty</span>():
+    <span class="kw">if</span> len(queue) == <span class="num">0</span>:
+        print(<span class="str">"Queue kosong"</span>)
+    <span class="kw">else</span>:
+        print(<span class="str">"Queue tidak kosong"</span>)
+
+<span class="kw">def</span> <span class="fn">size</span>():
+    print(<span class="str">"Jumlah data:"</span>, len(queue))
+
+<span class="kw">def</span> <span class="fn">display</span>():
+    print(<span class="str">"Isi queue:"</span>, queue)
+
+enqueue(<span class="num">10</span>)
+enqueue(<span class="num">20</span>)
+enqueue(<span class="num">30</span>)
+display()
+front()
+rear()
+size()
+dequeue()
+display()
+isEmpty()</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Implementasi Queue (Versi 2)</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — queue_v2.py</div>
+      <pre><span class="kw">def</span> <span class="fn">createQueue</span>():
+    q = []
+    <span class="kw">return</span> (q)
+
+<span class="kw">def</span> <span class="fn">enqueue</span>(q, data):
+    q.insert(<span class="num">0</span>, data)
+    <span class="kw">return</span>(q)
+
+<span class="kw">def</span> <span class="fn">dequeue</span>(q):
+    data = q.pop()
+    <span class="kw">return</span>(data)
+
+<span class="kw">def</span> <span class="fn">isEmpty</span>(q):
+    <span class="kw">return</span> (q == [])
+
+<span class="kw">def</span> <span class="fn">size</span>(q):
+    <span class="kw">return</span> (len(q))</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Implementasi: Permainan Ular Naga</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — ular_naga.py</div>
+      <pre><span class="kw">def</span> <span class="fn">ularNaga</span>(nama, hitungan):
+    gameQueue = createQueue()
+    <span class="kw">for</span> namaAnak <span class="kw">in</span> nama:
+        enqueue(gameQueue, namaAnak)
+    print(<span class="str">'Peserta Permainan='</span>, gameQueue)
+    <span class="kw">while</span> size(gameQueue) &gt; <span class="num">1</span>:
+        <span class="kw">for</span> i <span class="kw">in</span> range(hitungan):
+            enqueue(gameQueue, dequeue(gameQueue))
+            print(<span class="str">'hitungan ke-'</span>, i, <span class="str">'='</span>, gameQueue)
+        dequeue(gameQueue)
+        print(<span class="str">'Peserta Permainan='</span>, gameQueue)
+    <span class="kw">return</span> dequeue(gameQueue)
+
+ularNaga([<span class="str">'andi'</span>,<span class="str">'rita'</span>,<span class="str">'sari'</span>,<span class="str">'anton'</span>,<span class="str">'rafa'</span>,<span class="str">'diana'</span>,<span class="str">'zaki'</span>], <span class="num">2</span>)</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✏️ Contoh Soal</div>
+    <details>
+      <summary>1. Queue data 1, 2, 3 — hapus data pertama, tampilkan</summary>
+      <div class="code-wrap">
+        <div class="code-label">🐍 <span>python</span></div>
+        <pre>queue = []
+queue.append(<span class="num">1</span>)
+queue.append(<span class="num">2</span>)
+queue.append(<span class="num">3</span>)
+print(<span class="str">"Queue awal :"</span>, queue)
+queue.pop(<span class="num">0</span>)
+print(<span class="str">"Queue akhir :"</span>, queue)</pre>
+      </div>
+    </details>
+    <details>
+      <summary>2. Queue "Andi", "Budi", "Citra" — hapus satu, tampilkan</summary>
+      <div class="code-wrap">
+        <div class="code-label">🐍 <span>python</span></div>
+        <pre>queue = []
+queue.append(<span class="str">"Andi"</span>)
+queue.append(<span class="str">"Budi"</span>)
+queue.append(<span class="str">"Citra"</span>)
+print(<span class="str">"Queue awal :"</span>, queue)
+queue.pop(<span class="num">0</span>)
+print(<span class="str">"Queue akhir :"</span>, queue)</pre>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ INFIX/PREFIX/POSTFIX ============ -->
+<div class="page" id="page-infix">
+  <div class="page-header">
+    <div class="page-badge badge-teal">Ekspresi Aritmatik</div>
+    <h2>Infix, Prefix, Postfix</h2>
+    <p class="desc">Tiga notasi penulisan ekspresi aritmatik. Prefix dan Postfix tidak memerlukan tanda kurung karena urutan operator sudah jelas.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Visualisasi Tiga Notasi</div>
+    <div class="diagram">
+      <div class="diagram-title">Perbandingan Notasi Ekspresi Aritmatik</div>
+      <svg width="520" height="180" viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg">
+        <!-- Infix -->
+        <rect x="10" y="20" width="155" height="140" rx="8" fill="#13161e" stroke="#2a2f3e" stroke-width="1.5"/>
+        <text x="87" y="45" fill="#6c7fff" font-family="Space Grotesk" font-size="12" font-weight="700" text-anchor="middle">INFIX</text>
+        <text x="87" y="62" fill="#7a8099" font-family="JetBrains Mono" font-size="9" text-anchor="middle">operator di tengah</text>
+        <rect x="20" y="75" width="135" height="28" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="87" y="93" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">A + B * C</text>
+        <rect x="20" y="108" width="135" height="28" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="87" y="126" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">(A + B) * C</text>
+        <text x="87" y="148" fill="#7a8099" font-family="Space Grotesk" font-size="9" text-anchor="middle">Perlu tanda kurung</text>
+        <text x="87" y="160" fill="#7a8099" font-family="Space Grotesk" font-size="9" text-anchor="middle">untuk prioritas</text>
+        <!-- arrows -->
+        <text x="178" y="95" fill="#34d399" font-family="Space Grotesk" font-size="18">→</text>
+        <!-- Prefix -->
+        <rect x="183" y="20" width="155" height="140" rx="8" fill="#13161e" stroke="#2a2f3e" stroke-width="1.5"/>
+        <text x="260" y="45" fill="#22d3ee" font-family="Space Grotesk" font-size="12" font-weight="700" text-anchor="middle">PREFIX</text>
+        <text x="260" y="62" fill="#7a8099" font-family="JetBrains Mono" font-size="9" text-anchor="middle">operator di depan</text>
+        <rect x="193" y="75" width="135" height="28" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="260" y="93" fill="#22d3ee" font-family="JetBrains Mono" font-size="13" text-anchor="middle">+ A * B C</text>
+        <rect x="193" y="108" width="135" height="28" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="260" y="126" fill="#22d3ee" font-family="JetBrains Mono" font-size="13" text-anchor="middle">* + A B C</text>
+        <text x="260" y="148" fill="#7a8099" font-family="Space Grotesk" font-size="9" text-anchor="middle">Tidak perlu</text>
+        <text x="260" y="160" fill="#7a8099" font-family="Space Grotesk" font-size="9" text-anchor="middle">tanda kurung</text>
+        <!-- arrows -->
+        <text x="351" y="95" fill="#34d399" font-family="Space Grotesk" font-size="18">→</text>
+        <!-- Postfix -->
+        <rect x="356" y="20" width="155" height="140" rx="8" fill="#13161e" stroke="#2a2f3e" stroke-width="1.5"/>
+        <text x="433" y="45" fill="#f472b6" font-family="Space Grotesk" font-size="12" font-weight="700" text-anchor="middle">POSTFIX</text>
+        <text x="433" y="62" fill="#7a8099" font-family="JetBrains Mono" font-size="9" text-anchor="middle">operator di belakang</text>
+        <rect x="366" y="75" width="135" height="28" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="433" y="93" fill="#f472b6" font-family="JetBrains Mono" font-size="13" text-anchor="middle">A B C * +</text>
+        <rect x="366" y="108" width="135" height="28" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="433" y="126" fill="#f472b6" font-family="JetBrains Mono" font-size="13" text-anchor="middle">A B + C *</text>
+        <text x="433" y="148" fill="#7a8099" font-family="Space Grotesk" font-size="9" text-anchor="middle">Tidak perlu</text>
+        <text x="433" y="160" fill="#7a8099" font-family="Space Grotesk" font-size="9" text-anchor="middle">tanda kurung</text>
+      </svg>
+    </div>
+    <div class="info-box">
+      Pada ekspresi <strong>A + B * C</strong>, terdapat ambiguitas karena tidak jelas apakah A+B atau B*C dikerjakan dulu. Ambiguitas ini diatasi dengan <strong>operator precedence</strong> (*, / lebih tinggi dari +, -), atau tanda kurung <code>(A+B)*C</code>. Prefix dan Postfix tidak memiliki masalah ini.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Algoritma Konversi Infix ke Postfix</div>
+    <div class="steps-box">
+      <div class="step-item"><div class="step-num">1</div><div>Buat stack untuk menampung operator</div></div>
+      <div class="step-item"><div class="step-num">2</div><div>Baca ekspresi kiri ke kanan: operand → output; kurung buka → push; kurung tutup → pop sampai kurung buka</div></div>
+      <div class="step-item"><div class="step-num">3</div><div>Jika operator: pop semua operator dengan precedence ≥, lalu push operator baru</div></div>
+      <div class="step-item"><div class="step-num">4</div><div>Pop semua sisa operator ke output</div></div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — infix_to_postfix.py</div>
+      <pre><span class="kw">def</span> <span class="fn">stack</span>(): <span class="kw">return</span> []
+<span class="kw">def</span> <span class="fn">push</span>(s,data): s.append(data)
+<span class="kw">def</span> <span class="fn">pop</span>(s): <span class="kw">return</span> s.pop()
+<span class="kw">def</span> <span class="fn">isEmpty</span>(s): <span class="kw">return</span> s==[]
+<span class="kw">def</span> <span class="fn">peek</span>(s): <span class="kw">return</span> s[-<span class="num">1</span>]
+
+<span class="kw">def</span> <span class="fn">precedence</span>(op):
+    <span class="kw">if</span> op == <span class="str">'+'</span> <span class="kw">or</span> op == <span class="str">'-'</span>: <span class="kw">return</span> <span class="num">1</span>
+    <span class="kw">elif</span> op == <span class="str">'*'</span> <span class="kw">or</span> op == <span class="str">'/'</span>: <span class="kw">return</span> <span class="num">2</span>
+    <span class="kw">elif</span> op == <span class="str">'^'</span>: <span class="kw">return</span> <span class="num">3</span>
+    <span class="kw">else</span>: <span class="kw">return</span> <span class="num">0</span>
+
+<span class="kw">def</span> <span class="fn">infix_to_posfix</span>(expr):
+    output = <span class="str">""</span>
+    s = stack()
+    <span class="kw">for</span> ch <span class="kw">in</span> expr:
+        <span class="kw">if</span> ch.isalnum():
+            output += ch
+        <span class="kw">elif</span> ch == <span class="str">'('</span>:
+            push(s, ch)
+        <span class="kw">elif</span> ch == <span class="str">')'</span>:
+            <span class="kw">while not</span> isEmpty(s) <span class="kw">and</span> peek(s) != <span class="str">'('</span>:
+                output += pop(s)
+            pop(s)
+        <span class="kw">else</span>:
+            <span class="kw">while not</span> isEmpty(s) <span class="kw">and</span> precedence(peek(s)) >= precedence(ch):
+                output += pop(s)
+            push(s, ch)
+    <span class="kw">while not</span> isEmpty(s):
+        output += pop(s)
+    <span class="kw">return</span> output
+
+expr = <span class="str">'(a-b)*c'</span>
+print(<span class="str">"Infix"</span>, expr)
+print(<span class="str">"Posfix"</span>, infix_to_posfix(expr))</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Postfix to Infix</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — postfix_to_infix.py</div>
+      <pre><span class="kw">def</span> <span class="fn">postfix_to_infix</span>(expression):
+    stack = []
+    <span class="kw">for</span> char <span class="kw">in</span> expression:
+        <span class="kw">if</span> char.isalnum():
+            stack.append(char)
+        <span class="kw">else</span>:
+            op2 = stack.pop()
+            op1 = stack.pop()
+            temp = <span class="str">"("</span> + op1 + char + op2 + <span class="str">")"</span>
+            stack.append(temp)
+    <span class="kw">return</span> stack[<span class="num">0</span>]
+
+exp = <span class="str">"AB+C*"</span>
+print(postfix_to_infix(exp))</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Infix to Prefix</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — infix_to_prefix.py</div>
+      <pre><span class="kw">def</span> <span class="fn">precedence</span>(op):
+    <span class="kw">if</span> op <span class="kw">in</span> [<span class="str">'+'</span>, <span class="str">'-'</span>]: <span class="kw">return</span> <span class="num">1</span>
+    <span class="kw">if</span> op <span class="kw">in</span> [<span class="str">'*'</span>, <span class="str">'/'</span>]: <span class="kw">return</span> <span class="num">2</span>
+    <span class="kw">return</span> <span class="num">0</span>
+
+<span class="kw">def</span> <span class="fn">infix_to_prefix</span>(expression):
+    expression = expression[::-<span class="num">1</span>]
+    stack = []
+    result = <span class="str">""</span>
+    <span class="kw">for</span> char <span class="kw">in</span> expression:
+        <span class="kw">if</span> char.isalnum():
+            result += char
+        <span class="kw">elif</span> char == <span class="str">')'</span>:
+            stack.append(char)
+        <span class="kw">elif</span> char == <span class="str">'('</span>:
+            <span class="kw">while</span> stack <span class="kw">and</span> stack[-<span class="num">1</span>] != <span class="str">')'</span>:
+                result += stack.pop()
+            stack.pop()
+        <span class="kw">else</span>:
+            <span class="kw">while</span> stack <span class="kw">and</span> precedence(char) &lt; precedence(stack[-<span class="num">1</span>]):
+                result += stack.pop()
+            stack.append(char)
+    <span class="kw">while</span> stack:
+        result += stack.pop()
+    <span class="kw">return</span> result[::-<span class="num">1</span>]
+
+exp = <span class="str">"(A+B)*C"</span>
+print(infix_to_prefix(exp))</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Prefix to Infix</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — prefix_to_infix.py</div>
+      <pre><span class="kw">def</span> <span class="fn">prefix_to_infix</span>(expression):
+    stack = []
+    <span class="kw">for</span> char <span class="kw">in</span> reversed(expression):
+        <span class="kw">if</span> char.isalnum():
+            stack.append(char)
+        <span class="kw">else</span>:
+            op1 = stack.pop()
+            op2 = stack.pop()
+            temp = <span class="str">"("</span> + op1 + char + op2 + <span class="str">")"</span>
+            stack.append(temp)
+    <span class="kw">return</span> stack[<span class="num">0</span>]
+
+exp = <span class="str">"*+ABC"</span>
+print(prefix_to_infix(exp))</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✏️ Contoh Soal</div>
+    <details>
+      <summary>1. Ubah ekspresi A + B * C menjadi postfix</summary>
+      <div class="code-wrap">
+        <div class="code-label">🐍 <span>python</span></div>
+        <pre>expr = <span class="str">'a+b*c'</span>
+print(<span class="str">"Infix"</span>, expr)
+print(<span class="str">"Posfix"</span>, infix_to_posfix(expr))</pre>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ SORTING ============ -->
+<div class="page" id="page-sorting">
+  <div class="page-header">
+    <div class="page-badge badge-amber">Algoritma</div>
+    <h2>Sorting</h2>
+    <p class="desc">Proses mengurutkan data berdasarkan urutan tertentu: <strong>ascending</strong> (kecil ke besar) atau <strong>descending</strong> (besar ke kecil).</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Tujuan Sorting</div>
+    <ul class="styled-list">
+      <li>Mempermudah pencarian data</li>
+      <li>Membuat data lebih terorganisir</li>
+      <li>Meningkatkan efisiensi pengolahan data</li>
+    </ul>
+    <div class="info-box amber">
+      <strong>Contoh data:</strong><br>
+      Sebelum: [34, 12, 25, 9, 18]<br>
+      Sesudah (ascending): [9, 12, 18, 25, 34]
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">1. Bubble Sort</div>
+    <div class="info-box">
+      Algoritma yang bekerja dengan membandingkan dua elemen yang berdekatan, lalu menukarnya jika urutannya salah. Elemen terbesar akan "menggelembung" ke posisi akhir.
+    </div>
+    <div class="diagram">
+      <div class="diagram-title">Visualisasi Bubble Sort — [5, 3, 1, 4, 2] → ascending</div>
+      <svg width="440" height="160" viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg">
+        <!-- Pass labels -->
+        <text x="10" y="20" fill="#7a8099" font-family="Space Grotesk" font-size="10">Awal:</text>
+        <text x="10" y="60" fill="#7a8099" font-family="Space Grotesk" font-size="10">Pass 1:</text>
+        <text x="10" y="100" fill="#7a8099" font-family="Space Grotesk" font-size="10">Pass 2:</text>
+        <text x="10" y="140" fill="#34d399" font-family="Space Grotesk" font-size="10">Hasil:</text>
+        <!-- Row 0: initial -->
+        <rect x="60" y="5" width="36" height="28" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="78" y="23" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">5</text>
+        <rect x="100" y="5" width="36" height="28" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="118" y="23" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">3</text>
+        <rect x="140" y="5" width="36" height="28" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="158" y="23" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">1</text>
+        <rect x="180" y="5" width="36" height="28" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="198" y="23" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">4</text>
+        <rect x="220" y="5" width="36" height="28" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="238" y="23" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">2</text>
+        <!-- Row 1: after pass 1 — 5 bubbled to end -->
+        <rect x="60" y="45" width="36" height="28" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="78" y="63" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">1</text>
+        <rect x="100" y="45" width="36" height="28" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="118" y="63" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">3</text>
+        <rect x="140" y="45" width="36" height="28" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="158" y="63" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">2</text>
+        <rect x="180" y="45" width="36" height="28" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="198" y="63" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">4</text>
+        <rect x="220" y="45" width="36" height="28" rx="3" fill="rgba(251,191,36,0.1)" stroke="#fbbf24"/><text x="238" y="63" fill="#fbbf24" font-family="JetBrains Mono" font-size="12" text-anchor="middle">5</text>
+        <!-- Row 2: after pass 2 -->
+        <rect x="60" y="85" width="36" height="28" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="78" y="103" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">1</text>
+        <rect x="100" y="85" width="36" height="28" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="118" y="103" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">2</text>
+        <rect x="140" y="85" width="36" height="28" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="158" y="103" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">3</text>
+        <rect x="180" y="85" width="36" height="28" rx="3" fill="rgba(251,191,36,0.1)" stroke="#fbbf24"/><text x="198" y="103" fill="#fbbf24" font-family="JetBrains Mono" font-size="12" text-anchor="middle">4</text>
+        <rect x="220" y="85" width="36" height="28" rx="3" fill="rgba(251,191,36,0.1)" stroke="#fbbf24"/><text x="238" y="103" fill="#fbbf24" font-family="JetBrains Mono" font-size="12" text-anchor="middle">5</text>
+        <!-- Row 3: sorted -->
+        <rect x="60" y="125" width="36" height="28" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="78" y="143" fill="#34d399" font-family="JetBrains Mono" font-size="12" text-anchor="middle">1</text>
+        <rect x="100" y="125" width="36" height="28" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="118" y="143" fill="#34d399" font-family="JetBrains Mono" font-size="12" text-anchor="middle">2</text>
+        <rect x="140" y="125" width="36" height="28" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="158" y="143" fill="#34d399" font-family="JetBrains Mono" font-size="12" text-anchor="middle">3</text>
+        <rect x="180" y="125" width="36" height="28" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="198" y="143" fill="#34d399" font-family="JetBrains Mono" font-size="12" text-anchor="middle">4</text>
+        <rect x="220" y="125" width="36" height="28" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="238" y="143" fill="#34d399" font-family="JetBrains Mono" font-size="12" text-anchor="middle">5</text>
+        <!-- notes -->
+        <text x="280" y="23" fill="#7a8099" font-family="Space Grotesk" font-size="9">Data awal</text>
+        <text x="280" y="63" fill="#fbbf24" font-family="Space Grotesk" font-size="9">5 ke posisi akhir</text>
+        <text x="280" y="103" fill="#fbbf24" font-family="Space Grotesk" font-size="9">4,5 sudah di tempat</text>
+        <text x="280" y="143" fill="#34d399" font-family="Space Grotesk" font-size="9">Semua terurut ✓</text>
+      </svg>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — bubble_sort_asc.py</div>
+      <pre>lst = [<span class="num">5</span>,<span class="num">0</span>,<span class="num">1</span>,<span class="num">10</span>,<span class="num">7</span>,<span class="num">2</span>,<span class="num">5</span>,<span class="num">4</span>,<span class="num">6</span>,<span class="num">9</span>]
+print(<span class="str">"Data awal:"</span>, lst)
+
+<span class="kw">for</span> i <span class="kw">in</span> range(len(lst)):
+    <span class="kw">for</span> j <span class="kw">in</span> range(<span class="num">0</span>, len(lst)-i-<span class="num">1</span>):
+        <span class="kw">if</span> lst[j] &gt; lst[j+<span class="num">1</span>]:
+            lst[j], lst[j+<span class="num">1</span>] = lst[j+<span class="num">1</span>], lst[j]
+
+print(<span class="str">"Hasil Bubble Sort Ascending:"</span>, lst)</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — bubble_sort_desc.py</div>
+      <pre>lst = [<span class="num">5</span>,<span class="num">0</span>,<span class="num">1</span>,<span class="num">10</span>,<span class="num">7</span>,<span class="num">2</span>,<span class="num">5</span>,<span class="num">4</span>,<span class="num">6</span>,<span class="num">9</span>]
+print(<span class="str">"Data awal:"</span>, lst)
+
+<span class="kw">for</span> i <span class="kw">in</span> range(len(lst)):
+    <span class="kw">for</span> j <span class="kw">in</span> range(<span class="num">0</span>, len(lst)-i-<span class="num">1</span>):
+        <span class="kw">if</span> lst[j] &lt; lst[j+<span class="num">1</span>]:
+            lst[j], lst[j+<span class="num">1</span>] = lst[j+<span class="num">1</span>], lst[j]
+
+print(<span class="str">"Hasil Bubble Sort Descending:"</span>, lst)</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — bubble_sort_manual_asc.py (dengan iterasi)</div>
+      <pre>lst = [<span class="num">5</span>,<span class="num">0</span>,<span class="num">1</span>,<span class="num">10</span>,<span class="num">7</span>,<span class="num">2</span>,<span class="num">5</span>,<span class="num">4</span>,<span class="num">6</span>,<span class="num">9</span>]
+print(<span class="str">"Data awal:"</span>, lst)
+swap = <span class="num">0</span>
+
+<span class="kw">for</span> k <span class="kw">in</span> range(<span class="num">1</span>, len(lst)):
+    swapped = <span class="kw">False</span>
+    print(<span class="str">"\nIterasi ke-"</span>, k)
+    <span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">0</span>, len(lst)-k):
+        <span class="kw">if</span> lst[i] &gt; lst[i+<span class="num">1</span>]:
+            lst[i], lst[i+<span class="num">1</span>] = lst[i+<span class="num">1</span>], lst[i]
+            swap += <span class="num">1</span>
+            swapped = <span class="kw">True</span>
+        print(lst)
+    <span class="kw">if not</span> swapped:
+        <span class="kw">break</span>
+
+print(<span class="str">"\nTotal swap:"</span>, swap)
+print(<span class="str">"Hasil akhir (Ascending):"</span>, lst)</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — bubble_sort_manual_desc.py</div>
+      <pre>lst = [<span class="num">5</span>,<span class="num">0</span>,<span class="num">1</span>,<span class="num">10</span>,<span class="num">7</span>,<span class="num">2</span>,<span class="num">5</span>,<span class="num">4</span>,<span class="num">6</span>,<span class="num">9</span>]
+print(<span class="str">"Data awal:"</span>, lst)
+swap = <span class="num">0</span>
+
+<span class="kw">for</span> k <span class="kw">in</span> range(<span class="num">1</span>, len(lst)):
+    print(<span class="str">"\nIterasi ke-"</span>, k)
+    swapped = <span class="kw">False</span>
+    <span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">0</span>, len(lst)-k):
+        <span class="kw">if</span> lst[i] &lt; lst[i+<span class="num">1</span>]:
+            lst[i], lst[i+<span class="num">1</span>] = lst[i+<span class="num">1</span>], lst[i]
+            swap += <span class="num">1</span>
+            swapped = <span class="kw">True</span>
+        print(lst)
+    <span class="kw">if not</span> swapped:
+        <span class="kw">break</span>
+
+print(<span class="str">"\nTotal swap:"</span>, swap)
+print(<span class="str">"Hasil akhir (Descending):"</span>, lst)</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">2. Selection Sort</div>
+    <div class="info-box green">
+      Bekerja dengan cara <strong>mencari nilai terkecil</strong> dari data yang belum terurut, lalu menukarnya dengan posisi pertama. Ulangi untuk posisi berikutnya.
+    </div>
+    <div class="diagram">
+      <div class="diagram-title">Visualisasi Selection Sort — [29, 10, 14, 37, 13]</div>
+      <svg width="400" height="130" viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+        <text x="5" y="18" fill="#7a8099" font-family="Space Grotesk" font-size="9">Awal:</text>
+        <!-- row 0 -->
+        <rect x="55" y="5" width="38" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="74" y="22" fill="#e8eaf0" font-family="JetBrains Mono" font-size="11" text-anchor="middle">29</text>
+        <rect x="97" y="5" width="38" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="116" y="22" fill="#e8eaf0" font-family="JetBrains Mono" font-size="11" text-anchor="middle">10</text>
+        <rect x="139" y="5" width="38" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="158" y="22" fill="#e8eaf0" font-family="JetBrains Mono" font-size="11" text-anchor="middle">14</text>
+        <rect x="181" y="5" width="38" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="200" y="22" fill="#e8eaf0" font-family="JetBrains Mono" font-size="11" text-anchor="middle">37</text>
+        <rect x="223" y="5" width="38" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="242" y="22" fill="#e8eaf0" font-family="JetBrains Mono" font-size="11" text-anchor="middle">13</text>
+        <!-- row 1: 10 selected -->
+        <text x="5" y="50" fill="#7a8099" font-family="Space Grotesk" font-size="9">Pass 1:</text>
+        <rect x="55" y="37" width="38" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="74" y="54" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">10</text>
+        <rect x="97" y="37" width="38" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="116" y="54" fill="#e8eaf0" font-family="JetBrains Mono" font-size="11" text-anchor="middle">29</text>
+        <rect x="139" y="37" width="38" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="158" y="54" fill="#e8eaf0" font-family="JetBrains Mono" font-size="11" text-anchor="middle">14</text>
+        <rect x="181" y="37" width="38" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="200" y="54" fill="#e8eaf0" font-family="JetBrains Mono" font-size="11" text-anchor="middle">37</text>
+        <rect x="223" y="37" width="38" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="242" y="54" fill="#e8eaf0" font-family="JetBrains Mono" font-size="11" text-anchor="middle">13</text>
+        <!-- row 2: 13 selected -->
+        <text x="5" y="82" fill="#7a8099" font-family="Space Grotesk" font-size="9">Pass 2:</text>
+        <rect x="55" y="69" width="38" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="74" y="86" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">10</text>
+        <rect x="97" y="69" width="38" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="116" y="86" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">13</text>
+        <rect x="139" y="69" width="38" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="158" y="86" fill="#e8eaf0" font-family="JetBrains Mono" font-size="11" text-anchor="middle">14</text>
+        <rect x="181" y="69" width="38" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="200" y="86" fill="#e8eaf0" font-family="JetBrains Mono" font-size="11" text-anchor="middle">37</text>
+        <rect x="223" y="69" width="38" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="242" y="86" fill="#e8eaf0" font-family="JetBrains Mono" font-size="11" text-anchor="middle">29</text>
+        <!-- row 3: sorted -->
+        <text x="5" y="118" fill="#34d399" font-family="Space Grotesk" font-size="9">Hasil:</text>
+        <rect x="55" y="101" width="38" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="74" y="118" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">10</text>
+        <rect x="97" y="101" width="38" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="116" y="118" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">13</text>
+        <rect x="139" y="101" width="38" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="158" y="118" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">14</text>
+        <rect x="181" y="101" width="38" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="200" y="118" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">29</text>
+        <rect x="223" y="101" width="38" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="242" y="118" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">37</text>
+      </svg>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — selection_sort.py</div>
+      <pre><span class="kw">def</span> <span class="fn">selection_sort</span>(data):
+    n = len(data)
+    <span class="kw">for</span> i <span class="kw">in</span> range(n):
+        min_index = i
+        <span class="kw">for</span> j <span class="kw">in</span> range(i+<span class="num">1</span>, n):
+            <span class="kw">if</span> data[j] &lt; data[min_index]:
+                min_index = j
+        data[i], data[min_index] = data[min_index], data[i]
+    <span class="kw">return</span> data
+
+data = [<span class="num">29</span>, <span class="num">10</span>, <span class="num">14</span>, <span class="num">37</span>, <span class="num">13</span>]
+hasil = selection_sort(data)
+print(<span class="str">"Data setelah diurutkan:"</span>, hasil)</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — selection_sort_desc.py</div>
+      <pre><span class="kw">def</span> <span class="fn">selection_sort_descending</span>(data):
+    n = len(data)
+    <span class="kw">for</span> i <span class="kw">in</span> range(n):
+        max_index = i
+        <span class="kw">for</span> j <span class="kw">in</span> range(i+<span class="num">1</span>, n):
+            <span class="kw">if</span> data[j] &gt; data[max_index]:
+                max_index = j
+        data[i], data[max_index] = data[max_index], data[i]
+    <span class="kw">return</span> data
+
+data = [<span class="num">29</span>, <span class="num">10</span>, <span class="num">14</span>, <span class="num">37</span>, <span class="num">13</span>]
+print(<span class="str">"Descending:"</span>, selection_sort_descending(data))</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">3. Insertion Sort</div>
+    <div class="info-box pink">
+      Bekerja seperti mengurutkan kartu. Ambil elemen berikutnya, bandingkan dengan elemen sebelumnya, geser elemen yang lebih besar, sisipkan di posisi yang benar.
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — insertion_sort_asc.py</div>
+      <pre><span class="kw">def</span> <span class="fn">insertion_sort_ascending</span>(data):
+    <span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">1</span>, len(data)):
+        key = data[i]
+        j = i - <span class="num">1</span>
+        <span class="kw">while</span> j &gt;= <span class="num">0</span> <span class="kw">and</span> key &lt; data[j]:
+            data[j + <span class="num">1</span>] = data[j]
+            j -= <span class="num">1</span>
+        data[j + <span class="num">1</span>] = key
+    <span class="kw">return</span> data
+
+data = [<span class="num">8</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">2</span>]
+print(<span class="str">"Ascending:"</span>, insertion_sort_ascending(data))</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — insertion_sort_desc.py</div>
+      <pre><span class="kw">def</span> <span class="fn">insertion_sort_descending</span>(data):
+    <span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">1</span>, len(data)):
+        key = data[i]
+        j = i - <span class="num">1</span>
+        <span class="kw">while</span> j &gt;= <span class="num">0</span> <span class="kw">and</span> key &gt; data[j]:
+            data[j + <span class="num">1</span>] = data[j]
+            j -= <span class="num">1</span>
+        data[j + <span class="num">1</span>] = key
+    <span class="kw">return</span> data
+
+data = [<span class="num">8</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">2</span>]
+print(<span class="str">"Descending:"</span>, insertion_sort_descending(data))</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✏️ Contoh Soal</div>
+    <details>
+      <summary>1. Urutkan [9, 3, 7, 1, 5] secara ascending</summary>
+      <div class="code-wrap"><div class="code-label">🐍 <span>python</span></div>
+      <pre>data = [<span class="num">9</span>, <span class="num">3</span>, <span class="num">7</span>, <span class="num">1</span>, <span class="num">5</span>]
+print(<span class="str">"Data sebelum sorting:"</span>)
+print(data)
+<span class="kw">for</span> i <span class="kw">in</span> range(len(data)):
+    <span class="kw">for</span> j <span class="kw">in</span> range(i + <span class="num">1</span>, len(data)):
+        <span class="kw">if</span> data[i] &gt; data[j]:
+            temp = data[i]
+            data[i] = data[j]
+            data[j] = temp
+print(<span class="str">"\nData setelah sorting:"</span>)
+print(data)</pre></div>
+    </details>
+    <details>
+      <summary>2. Urutkan [12, 4, 9, 2, 15] secara descending</summary>
+      <div class="code-wrap"><div class="code-label">🐍 <span>python</span></div>
+      <pre>data = [<span class="num">12</span>, <span class="num">4</span>, <span class="num">9</span>, <span class="num">2</span>, <span class="num">15</span>]
+print(<span class="str">"Data sebelum sorting:"</span>)
+print(data)
+<span class="kw">for</span> i <span class="kw">in</span> range(len(data)):
+    <span class="kw">for</span> j <span class="kw">in</span> range(i + <span class="num">1</span>, len(data)):
+        <span class="kw">if</span> data[i] &lt; data[j]:
+            temp = data[i]
+            data[i] = data[j]
+            data[j] = temp
+print(<span class="str">"\nData setelah sorting descending:"</span>)
+print(data)</pre></div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ SEARCHING ============ -->
+<div class="page" id="page-searching">
+  <div class="page-header">
+    <div class="page-badge badge-pink">Algoritma</div>
+    <h2>Searching</h2>
+    <p class="desc">Proses untuk mencari data tertentu di dalam kumpulan data (array, list, database, dll).</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">1. Linear Search (Sequential Search)</div>
+    <div class="info-box">
+      Mengecek data <strong>satu per satu dari awal</strong> sampai ditemukan. Tidak perlu data terurut, tapi kurang efisien untuk data besar.
+    </div>
+    <div class="diagram">
+      <div class="diagram-title">Ilustrasi Linear Search — Cari 30 di [10, 25, 7, 30, 18]</div>
+      <svg width="400" height="90" viewBox="0 0 400 90" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="50" height="36" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="45" y="42" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">10</text>
+        <text x="45" y="68" fill="#7a8099" font-family="Space Grotesk" font-size="9" text-anchor="middle">idx 0</text>
+        <rect x="76" y="20" width="50" height="36" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="101" y="42" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">25</text>
+        <text x="101" y="68" fill="#7a8099" font-family="Space Grotesk" font-size="9" text-anchor="middle">idx 1</text>
+        <rect x="132" y="20" width="50" height="36" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="157" y="42" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">7</text>
+        <text x="157" y="68" fill="#7a8099" font-family="Space Grotesk" font-size="9" text-anchor="middle">idx 2</text>
+        <rect x="188" y="16" width="50" height="44" rx="4" fill="rgba(52,211,153,0.15)" stroke="#34d399" stroke-width="2"/>
+        <text x="213" y="42" fill="#34d399" font-family="JetBrains Mono" font-size="13" text-anchor="middle" font-weight="700">30</text>
+        <text x="213" y="70" fill="#34d399" font-family="Space Grotesk" font-size="9" text-anchor="middle">✓ idx 3</text>
+        <rect x="244" y="20" width="50" height="36" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="269" y="42" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">18</text>
+        <text x="269" y="68" fill="#7a8099" font-family="Space Grotesk" font-size="9" text-anchor="middle">idx 4</text>
+        <!-- scan arrow -->
+        <text x="315" y="30" fill="#7a8099" font-family="Space Grotesk" font-size="10">Scan kiri</text>
+        <text x="315" y="44" fill="#7a8099" font-family="Space Grotesk" font-size="10">ke kanan</text>
+        <text x="315" y="60" fill="#34d399" font-family="Space Grotesk" font-size="10">→ Ditemukan!</text>
+      </svg>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — linear_search.py</div>
+      <pre><span class="kw">def</span> <span class="fn">linear_search</span>(data, target):
+    <span class="kw">for</span> i <span class="kw">in</span> range(len(data)):
+        <span class="kw">if</span> data[i] == target:
+            <span class="kw">return</span> i
+    <span class="kw">return</span> -<span class="num">1</span>
+
+data = [<span class="num">10</span>, <span class="num">25</span>, <span class="num">7</span>, <span class="num">30</span>, <span class="num">18</span>]
+hasil = linear_search(data, <span class="num">30</span>)
+print(<span class="str">"Ditemukan di index:"</span>, hasil)</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — unordered_sequential.py</div>
+      <pre><span class="kw">def</span> <span class="fn">unorderedSequential</span>(arr, cari):
+    ind = <span class="num">0</span>
+    found = <span class="kw">False</span>
+    <span class="kw">while</span> ind &lt; len(arr) <span class="kw">and not</span> found:
+        <span class="kw">if</span> cari == arr[ind]:
+            found = <span class="kw">True</span>
+        <span class="kw">else</span>:
+            ind = ind + <span class="num">1</span>
+    <span class="kw">return</span> found
+
+arr = [<span class="num">3</span>,<span class="num">6</span>,<span class="num">2</span>,<span class="num">7</span>,<span class="num">4</span>,<span class="num">12</span>,<span class="num">40</span>]
+unorderedSequential(arr, <span class="num">2</span>)</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — ordered_sequential.py</div>
+      <pre><span class="kw">def</span> <span class="fn">orderedSequential</span>(arr, cari):
+    ind = <span class="num">0</span>
+    found = <span class="kw">False</span>
+    stop = <span class="kw">False</span>
+    <span class="kw">while</span> ind &lt; len(arr) <span class="kw">and not</span> found <span class="kw">and not</span> stop:
+        <span class="kw">if</span> cari == arr[ind]:
+            found = <span class="kw">True</span>
+        <span class="kw">else</span>:
+            <span class="kw">if</span> arr[ind] &gt; cari:
+                stop = <span class="kw">True</span>
+            <span class="kw">else</span>:
+                ind = ind + <span class="num">1</span>
+    <span class="kw">return</span> found
+
+arr = [<span class="num">3</span>,<span class="num">6</span>,<span class="num">7</span>,<span class="num">9</span>,<span class="num">12</span>,<span class="num">15</span>,<span class="num">70</span>]
+orderedSequential(arr, <span class="num">9</span>)</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — linear_search_all_index.py</div>
+      <pre><span class="kw">def</span> <span class="fn">linearSearch</span>(arr, cari):
+    idx = []
+    i = <span class="num">0</span>
+    found = <span class="kw">False</span>
+    <span class="kw">while</span> i &lt; len(arr):
+        <span class="kw">if</span> arr[i] == cari:
+            idx.append(i)
+            found = <span class="kw">True</span>
+        i = i + <span class="num">1</span>
+    <span class="kw">if</span> found == <span class="kw">True</span>:
+        <span class="kw">return</span> idx
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="str">"Data Tidak di temukan"</span>
+
+arr = [<span class="num">12</span>,<span class="num">5</span>,<span class="num">9</span>,<span class="num">8</span>,<span class="num">1</span>,<span class="num">10</span>,<span class="num">26</span>,<span class="num">5</span>,<span class="num">9</span>,<span class="num">5</span>]
+linearSearch(arr, <span class="num">5</span>)</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">2. Binary Search</div>
+    <div class="info-box teal">
+      Pencarian cepat pada <strong>data yang sudah terurut</strong>. Lebih efisien dari linear search karena setiap langkah mengeliminasi setengah data.
+    </div>
+    <div class="diagram">
+      <div class="diagram-title">Ilustrasi Binary Search — Cari 10 di [2,4,6,8,10,12,14]</div>
+      <svg width="420" height="120" viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg">
+        <!-- Array row -->
+        <rect x="10" y="10" width="46" height="34" rx="3" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="33" y="31" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">2</text>
+        <text x="33" y="55" fill="#7a8099" font-family="JetBrains Mono" font-size="8" text-anchor="middle">0</text>
+        <rect x="59" y="10" width="46" height="34" rx="3" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="82" y="31" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">4</text>
+        <text x="82" y="55" fill="#7a8099" font-family="JetBrains Mono" font-size="8" text-anchor="middle">1</text>
+        <rect x="108" y="10" width="46" height="34" rx="3" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="131" y="31" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">6</text>
+        <text x="131" y="55" fill="#7a8099" font-family="JetBrains Mono" font-size="8" text-anchor="middle">2</text>
+        <!-- MID -->
+        <rect x="157" y="6" width="46" height="42" rx="3" fill="rgba(108,127,255,0.15)" stroke="#6c7fff" stroke-width="1.5"/>
+        <text x="180" y="31" fill="#6c7fff" font-family="JetBrains Mono" font-size="12" text-anchor="middle" font-weight="700">8</text>
+        <text x="180" y="55" fill="#6c7fff" font-family="JetBrains Mono" font-size="8" text-anchor="middle">mid</text>
+        <!-- right half highlight -->
+        <rect x="206" y="10" width="46" height="34" rx="3" fill="rgba(52,211,153,0.15)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="229" y="31" fill="#34d399" font-family="JetBrains Mono" font-size="12" text-anchor="middle" font-weight="700">10</text>
+        <text x="229" y="55" fill="#34d399" font-family="JetBrains Mono" font-size="8" text-anchor="middle">✓ 4</text>
+        <rect x="255" y="10" width="46" height="34" rx="3" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="278" y="31" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">12</text>
+        <text x="278" y="55" fill="#7a8099" font-family="JetBrains Mono" font-size="8" text-anchor="middle">5</text>
+        <rect x="304" y="10" width="46" height="34" rx="3" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="327" y="31" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">14</text>
+        <text x="327" y="55" fill="#7a8099" font-family="JetBrains Mono" font-size="8" text-anchor="middle">6</text>
+        <!-- explanation -->
+        <text x="10" y="80" fill="#6c7fff" font-family="Space Grotesk" font-size="10">Step 1: mid=3 (8), target 10 &gt; 8 → cari di kanan</text>
+        <text x="10" y="96" fill="#34d399" font-family="Space Grotesk" font-size="10">Step 2: new mid=4 (10) → ✓ Ditemukan di index 4!</text>
+      </svg>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — binary_search.py</div>
+      <pre><span class="kw">def</span> <span class="fn">binary_search</span>(data, target):
+    kiri = <span class="num">0</span>
+    kanan = len(data) - <span class="num">1</span>
+    <span class="kw">while</span> kiri &lt;= kanan:
+        tengah = (kiri + kanan) // <span class="num">2</span>
+        <span class="kw">if</span> data[tengah] == target:
+            <span class="kw">return</span> tengah
+        <span class="kw">elif</span> data[tengah] &lt; target:
+            kiri = tengah + <span class="num">1</span>
+        <span class="kw">else</span>:
+            kanan = tengah - <span class="num">1</span>
+    <span class="kw">return</span> -<span class="num">1</span>
+
+data = [<span class="num">2</span>, <span class="num">4</span>, <span class="num">6</span>, <span class="num">8</span>, <span class="num">10</span>, <span class="num">12</span>, <span class="num">14</span>]
+hasil = binary_search(data, <span class="num">10</span>)
+print(<span class="str">"Ditemukan di index:"</span>, hasil)</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — binary_search_v2.py</div>
+      <pre><span class="kw">def</span> <span class="fn">binarysearch</span>(arr, cari):
+    first = <span class="num">0</span>
+    last = len(arr)-<span class="num">1</span>
+    found = <span class="kw">False</span>
+    <span class="kw">while</span> first &lt;= last <span class="kw">and not</span> found:
+        midpoint = (first+last)//<span class="num">2</span>
+        <span class="kw">if</span> arr[midpoint] == cari:
+            found = <span class="kw">True</span>
+        <span class="kw">else</span>:
+            <span class="kw">if</span> cari &lt; arr[midpoint]:
+                last = midpoint - <span class="num">1</span>
+            <span class="kw">else</span>:
+                first = midpoint + <span class="num">1</span>
+    <span class="kw">return</span> found
+
+arr = [<span class="num">3</span>,<span class="num">6</span>,<span class="num">7</span>,<span class="num">9</span>,<span class="num">12</span>,<span class="num">15</span>,<span class="num">70</span>]
+binarysearch(arr, <span class="num">3</span>)</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — binary_search_recursive.py</div>
+      <pre><span class="kw">def</span> <span class="fn">binarysearch</span>(arr, target, awal, akhir):
+    <span class="kw">if</span> awal &gt; akhir:
+        print(<span class="str">"data tidak ditemukan"</span>)
+    <span class="kw">else</span>:
+        mid = (awal+akhir)//<span class="num">2</span>
+        print(f<span class="str">"Check index ke:{mid}"</span>)
+        <span class="kw">if</span> arr[mid] == target:
+            print(f<span class="str">"Data ditemukan pada index: {mid}"</span>)
+        <span class="kw">elif</span> target &gt; arr[mid]:
+            binarysearch(arr, target, mid+<span class="num">1</span>, akhir)
+        <span class="kw">elif</span> target &lt; arr[mid]:
+            binarysearch(arr, target, awal, mid-<span class="num">1</span>)
+
+arr = [<span class="num">20</span>,<span class="num">32</span>,<span class="num">35</span>,<span class="num">40</span>,<span class="num">56</span>,<span class="num">70</span>]
+binarysearch(arr, <span class="num">56</span>, <span class="num">0</span>, len(arr)-<span class="num">1</span>)</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✏️ Contoh Soal</div>
+    <details>
+      <summary>1. Auto-pilih: Sequential (tidak terurut) atau Binary Search (terurut)</summary>
+      <div class="code-wrap"><div class="code-label">🐍 <span>python</span></div>
+      <pre><span class="kw">def</span> <span class="fn">cek_urut</span>(arr):
+    <span class="kw">for</span> i <span class="kw">in</span> range(len(arr)-<span class="num">1</span>):
+        <span class="kw">if</span> arr[i] &gt; arr[i+<span class="num">1</span>]:
+            <span class="kw">return False</span>
+    <span class="kw">return True</span>
+
+<span class="kw">def</span> <span class="fn">seq_search</span>(arr, key):
+    iterasi = <span class="num">0</span>
+    <span class="kw">for</span> i <span class="kw">in</span> range(len(arr)):
+        iterasi += <span class="num">1</span>
+        <span class="kw">if</span> arr[i] == key:
+            <span class="kw">return</span> i, iterasi
+    <span class="kw">return</span> -<span class="num">1</span>, iterasi
+
+<span class="kw">def</span> <span class="fn">binary_search</span>(arr, key):
+    first = <span class="num">0</span>; last = len(arr)-<span class="num">1</span>; iterasi = <span class="num">0</span>
+    <span class="kw">while</span> first &lt;= last:
+        iterasi += <span class="num">1</span>
+        mid = (first+last)//<span class="num">2</span>
+        <span class="kw">if</span> arr[mid] == key: <span class="kw">return</span> mid, iterasi
+        <span class="kw">elif</span> key &lt; arr[mid]: last = mid-<span class="num">1</span>
+        <span class="kw">else</span>: first = mid+<span class="num">1</span>
+    <span class="kw">return</span> -<span class="num">1</span>, iterasi
+
+arr = [<span class="num">12</span>, <span class="num">5</span>, <span class="num">9</span>, <span class="num">8</span>, <span class="num">1</span>, <span class="num">10</span>, <span class="num">26</span>]
+key = <span class="num">10</span>
+print(<span class="str">"Data:"</span>, arr)
+print(<span class="str">"Key yang dicari:"</span>, key)
+
+<span class="kw">if</span> cek_urut(arr):
+    print(<span class="str">"Status Data: Terurut"</span>)
+    print(<span class="str">"Algoritma: Binary Search"</span>)
+    index, iterasi = binary_search(arr, key)
+<span class="kw">else</span>:
+    print(<span class="str">"Status Data: Tidak Terurut"</span>)
+    print(<span class="str">"Algoritma: Sequential Search"</span>)
+    index, iterasi = seq_search(arr, key)
+
+<span class="kw">if</span> index != -<span class="num">1</span>:
+    print(f<span class="str">"Data ditemukan pada index ke-{index}"</span>)
+<span class="kw">else</span>:
+    print(<span class="str">"Data tidak ditemukan"</span>)
+print(<span class="str">"Jumlah iterasi:"</span>, iterasi)</pre></div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ HASHING ============ -->
+<div class="page" id="page-hashing">
+  <div class="page-header">
+    <div class="page-badge badge-coral">Struktur Data</div>
+    <h2>Hashing</h2>
+    <p class="desc">Teknik menyimpan dan mencari data menggunakan <strong>fungsi hash</strong> untuk menghasilkan alamat/index tertentu.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Visualisasi Hash Function</div>
+    <div class="diagram">
+      <div class="diagram-title">Contoh h(x) = x mod 10 untuk data: 27, 45, 12, 33</div>
+      <div style="display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;">
+        <div>
+          <svg width="220" height="190" viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg">
+            <!-- Input data -->
+            <text x="5" y="14" fill="#7a8099" font-family="Space Grotesk" font-size="10" font-weight="600">Input</text>
+            <rect x="5" y="20" width="50" height="28" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+            <text x="30" y="38" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">27</text>
+            <rect x="5" y="54" width="50" height="28" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+            <text x="30" y="72" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">45</text>
+            <rect x="5" y="88" width="50" height="28" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+            <text x="30" y="106" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">12</text>
+            <rect x="5" y="122" width="50" height="28" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+            <text x="30" y="140" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">33</text>
+            <!-- hash function box -->
+            <rect x="75" y="70" width="70" height="36" rx="6" fill="rgba(108,127,255,0.15)" stroke="#6c7fff" stroke-width="1.5"/>
+            <text x="110" y="86" fill="#6c7fff" font-family="JetBrains Mono" font-size="10" text-anchor="middle" font-weight="700">h(x) =</text>
+            <text x="110" y="99" fill="#6c7fff" font-family="JetBrains Mono" font-size="10" text-anchor="middle">x mod 10</text>
+            <!-- arrows to hash fn -->
+            <line x1="55" y1="34" x2="75" y2="80" stroke="#2a2f3e" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="55" y1="68" x2="75" y2="85" stroke="#2a2f3e" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="55" y1="102" x2="75" y2="88" stroke="#2a2f3e" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="55" y1="136" x2="75" y2="95" stroke="#2a2f3e" stroke-width="1" stroke-dasharray="3,2"/>
+            <!-- output arrows -->
+            <line x1="145" y1="82" x2="160" y2="37" stroke="#2a2f3e" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="145" y1="85" x2="160" y2="71" stroke="#2a2f3e" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="145" y1="88" x2="160" y2="105" stroke="#2a2f3e" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="145" y1="91" x2="160" y2="139" stroke="#2a2f3e" stroke-width="1" stroke-dasharray="3,2"/>
+            <!-- Output values -->
+            <text x="160" y="14" fill="#7a8099" font-family="Space Grotesk" font-size="10" font-weight="600">Index</text>
+            <rect x="160" y="22" width="50" height="28" rx="4" fill="rgba(108,127,255,0.1)" stroke="#6c7fff"/>
+            <text x="185" y="40" fill="#6c7fff" font-family="JetBrains Mono" font-size="13" text-anchor="middle">7</text>
+            <rect x="160" y="56" width="50" height="28" rx="4" fill="rgba(108,127,255,0.1)" stroke="#6c7fff"/>
+            <text x="185" y="74" fill="#6c7fff" font-family="JetBrains Mono" font-size="13" text-anchor="middle">5</text>
+            <rect x="160" y="90" width="50" height="28" rx="4" fill="rgba(108,127,255,0.1)" stroke="#6c7fff"/>
+            <text x="185" y="108" fill="#6c7fff" font-family="JetBrains Mono" font-size="13" text-anchor="middle">2</text>
+            <rect x="160" y="124" width="50" height="28" rx="4" fill="rgba(108,127,255,0.1)" stroke="#6c7fff"/>
+            <text x="185" y="142" fill="#6c7fff" font-family="JetBrains Mono" font-size="13" text-anchor="middle">3</text>
+          </svg>
+        </div>
+        <div class="hash-table-vis">
+          <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;">Hash Table</div>
+          <div class="hash-row"><div class="hash-idx">0</div><div class="hash-cell">—</div></div>
+          <div class="hash-row"><div class="hash-idx">1</div><div class="hash-cell">—</div></div>
+          <div class="hash-row"><div class="hash-idx">2</div><div class="hash-cell filled">12</div></div>
+          <div class="hash-row"><div class="hash-idx">3</div><div class="hash-cell filled">33</div></div>
+          <div class="hash-row"><div class="hash-idx">4</div><div class="hash-cell">—</div></div>
+          <div class="hash-row"><div class="hash-idx">5</div><div class="hash-cell filled">45</div></div>
+          <div class="hash-row"><div class="hash-idx">6</div><div class="hash-cell">—</div></div>
+          <div class="hash-row"><div class="hash-idx">7</div><div class="hash-cell filled">27</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Collision</div>
+    <div class="info-box coral">
+      <strong>Collision</strong> terjadi ketika 2 data masuk ke index hash yang sama.<br>
+      Contoh: h(15) = 15 mod 7 = <strong>1</strong> dan h(22) = 22 mod 7 = <strong>1</strong> → tabrakan!
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — hash_basic.py</div>
+      <pre>size = <span class="num">7</span>
+table = [[] <span class="kw">for</span> _ <span class="kw">in</span> range(size)]
+
+<span class="kw">def</span> <span class="fn">hash_function</span>(key):
+    <span class="kw">return</span> key % size
+
+<span class="kw">def</span> <span class="fn">insert</span>(key):
+    index = hash_function(key)
+    table[index].append(key)
+
+<span class="kw">def</span> <span class="fn">search</span>(key):
+    index = hash_function(key)
+    <span class="kw">if</span> key <span class="kw">in</span> table[index]:
+        <span class="kw">return</span> index
+    <span class="kw">return</span> -<span class="num">1</span>
+
+data = [<span class="num">10</span>,<span class="num">11</span>,<span class="num">12</span>,<span class="num">13</span>,<span class="num">15</span>,<span class="num">22</span>,<span class="num">9</span>,<span class="num">28</span>]
+<span class="kw">for</span> d <span class="kw">in</span> data:
+    insert(d)
+
+print(table)
+print(<span class="str">"Cari 22 di index:"</span>, search(<span class="num">22</span>))</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Collision Handling</div>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">⛓️</div><h4>Chaining</h4><p>Setiap slot menyimpan linked list. Data collision ditambahkan ke list di slot yang sama.</p></div>
+      <div class="card"><div class="card-icon">🔍</div><h4>Linear Probing</h4><p>Jika slot penuh → geser ke slot berikutnya satu per satu sampai slot kosong.</p></div>
+      <div class="card"><div class="card-icon">📐</div><h4>Quadratic Probing</h4><p>Jika collision → loncat dengan jarak kuadrat (i²) untuk mencari slot kosong.</p></div>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — chaining.py</div>
+      <pre>size = <span class="num">7</span>
+table = [[] <span class="kw">for</span> _ <span class="kw">in</span> range(size)]
+
+<span class="kw">def</span> <span class="fn">hash_function</span>(key): <span class="kw">return</span> key % size
+
+<span class="kw">def</span> <span class="fn">insert</span>(key):
+    index = hash_function(key)
+    table[index].append(key)
+
+<span class="kw">def</span> <span class="fn">search</span>(key):
+    index = hash_function(key)
+    <span class="kw">if</span> key <span class="kw">in</span> table[index]:
+        <span class="kw">return</span> index
+    <span class="kw">return</span> -<span class="num">1</span>
+
+data = [<span class="num">15</span>, <span class="num">22</span>, <span class="num">29</span>]
+<span class="kw">for</span> d <span class="kw">in</span> data: insert(d)
+print(table)
+print(<span class="str">"22 ditemukan di index:"</span>, search(<span class="num">22</span>))</pre>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — linear_probing.py</div>
+      <pre>size = <span class="num">7</span>
+table = [<span class="kw">None</span>] * size
+
+<span class="kw">def</span> <span class="fn">hash_function</span>(key): <span class="kw">return</span> key % size
+
+<span class="kw">def</span> <span class="fn">insert</span>(key):
+    index = hash_function(key)
+    <span class="kw">while</span> table[index] <span class="kw">is not None</span>:
+        index = (index + <span class="num">1</span>) % size
+    table[index] = key
+
+<span class="kw">def</span> <span class="fn">search</span>(key):
+    index = hash_function(key)
+    start = index
+    <span class="kw">while</span> table[index] <span class="kw">is not None</span>:
+        <span class="kw">if</span> table[index] == key: <span class="kw">return</span> index
+        index = (index + <span class="num">1</span>) % size
+        <span class="kw">if</span> index == start: <span class="kw">break</span>
+    <span class="kw">return</span> -<span class="num">1</span>
+
+data = [<span class="num">15</span>, <span class="num">22</span>, <span class="num">29</span>]
+<span class="kw">for</span> d <span class="kw">in</span> data: insert(d)
+print(table)
+print(<span class="str">"22 ditemukan di index:"</span>, search(<span class="num">22</span>))</pre>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — quadratic_probing.py</div>
+      <pre>size = <span class="num">7</span>
+table = [<span class="kw">None</span>] * size
+
+<span class="kw">def</span> <span class="fn">hash_function</span>(key): <span class="kw">return</span> key % size
+
+<span class="kw">def</span> <span class="fn">insert</span>(key):
+    index = hash_function(key)
+    i = <span class="num">0</span>
+    <span class="kw">while</span> table[(index + i*i) % size] <span class="kw">is not None</span>:
+        i += <span class="num">1</span>
+    new_index = (index + i*i) % size
+    table[new_index] = key
+
+<span class="kw">def</span> <span class="fn">search</span>(key):
+    index = hash_function(key)
+    i = <span class="num">0</span>
+    <span class="kw">while</span> table[(index + i*i) % size] <span class="kw">is not None</span>:
+        new_index = (index + i*i) % size
+        <span class="kw">if</span> table[new_index] == key: <span class="kw">return</span> new_index
+        i += <span class="num">1</span>
+        <span class="kw">if</span> i == size: <span class="kw">break</span>
+    <span class="kw">return</span> -<span class="num">1</span>
+
+data = [<span class="num">15</span>, <span class="num">22</span>, <span class="num">29</span>]
+<span class="kw">for</span> d <span class="kw">in</span> data: insert(d)
+print(table)
+print(<span class="str">"22 ditemukan di index:"</span>, search(<span class="num">22</span>))</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Mid Square Method</div>
+    <div class="info-box amber">
+      Mengkuadratkan key → ambil beberapa digit tengah sebagai index hash. Digunakan agar distribusi data lebih merata.
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — mid_square.py</div>
+      <pre><span class="kw">def</span> <span class="fn">mid_square_hash</span>(key):
+    square = key * key
+    square_str = str(square)
+    mid = len(square_str) // <span class="num">2</span>
+    hash_value = int(square_str[mid])
+    <span class="kw">return</span> hash_value
+
+data = [<span class="num">25</span>, <span class="num">12</span>, <span class="num">36</span>, <span class="num">47</span>]
+<span class="kw">for</span> d <span class="kw">in</span> data:
+    print(<span class="str">"Key:"</span>, d, <span class="str">"Hash:"</span>, mid_square_hash(d))</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✏️ Contoh Soal</div>
+    <details>
+      <summary>3. Fungsi chaining untuk menempatkan data pada hash table</summary>
+      <div class="code-wrap"><div class="code-label">🐍 <span>python</span></div>
+      <pre><span class="kw">def</span> <span class="fn">remainderFunction</span>(data, modulo):
+    <span class="kw">return</span> data % modulo
+
+<span class="kw">def</span> <span class="fn">createHashTable</span>(size):
+    <span class="kw">return</span> [[<span class="kw">None</span>] <span class="kw">for</span> i <span class="kw">in</span> range(size)]
+
+<span class="kw">def</span> <span class="fn">chaining</span>(data, hashTable):
+    modulo = len(hashTable)
+    <span class="kw">for</span> item <span class="kw">in</span> data:
+        slot = remainderFunction(item, modulo)
+        <span class="kw">if</span> hashTable[slot][<span class="num">0</span>] == <span class="kw">None</span>:
+            hashTable[slot][<span class="num">0</span>] = item
+        <span class="kw">else</span>:
+            hashTable[slot].append(item)
+    <span class="kw">return</span> hashTable
+
+a = [<span class="num">54</span>, <span class="num">26</span>, <span class="num">93</span>, <span class="num">17</span>, <span class="num">77</span>, <span class="num">31</span>, <span class="num">44</span>, <span class="num">55</span>, <span class="num">20</span>]
+hashTable = createHashTable(<span class="num">11</span>)
+hashTable = chaining(a, hashTable)
+print(hashTable)</pre></div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ MERGE SORT ============ -->
+<div class="page" id="page-mergesort">
+  <div class="page-header">
+    <div class="page-badge badge-violet">Divide &amp; Conquer</div>
+    <h2>Merge Sort</h2>
+    <p class="desc">Algoritma pengurutan menggunakan metode <strong>Divide and Conquer</strong> — bagi data menjadi bagian kecil, urutkan, lalu gabungkan kembali.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Visualisasi Merge Sort</div>
+    <div class="diagram">
+      <div class="diagram-title">Merge Sort — [8, 4, 2, 6]</div>
+      <svg width="420" height="220" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Level 0: original array -->
+        <rect x="130" y="10" width="160" height="32" rx="5" fill="#1a1e28" stroke="#6c7fff" stroke-width="1.5"/>
+        <text x="150" y="30" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13">8</text>
+        <text x="185" y="30" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13">4</text>
+        <text x="220" y="30" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13">2</text>
+        <text x="255" y="30" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13">6</text>
+        <text x="5" y="30" fill="#6c7fff" font-family="Space Grotesk" font-size="10" font-weight="600">DIVIDE</text>
+        <!-- arrows down -->
+        <line x1="175" y1="42" x2="120" y2="72" stroke="#2a2f3e" stroke-width="1.5"/>
+        <line x1="245" y1="42" x2="300" y2="72" stroke="#2a2f3e" stroke-width="1.5"/>
+        <!-- Level 1: two halves -->
+        <rect x="60" y="72" width="110" height="32" rx="5" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="90" y="92" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13">8</text>
+        <text x="130" y="92" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13">4</text>
+        <rect x="250" y="72" width="110" height="32" rx="5" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="280" y="92" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13">2</text>
+        <text x="320" y="92" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13">6</text>
+        <!-- arrows down L2 -->
+        <line x1="95" y1="104" x2="70" y2="130" stroke="#2a2f3e" stroke-width="1.5"/>
+        <line x1="135" y1="104" x2="155" y2="130" stroke="#2a2f3e" stroke-width="1.5"/>
+        <line x1="285" y1="104" x2="265" y2="130" stroke="#2a2f3e" stroke-width="1.5"/>
+        <line x1="335" y1="104" x2="350" y2="130" stroke="#2a2f3e" stroke-width="1.5"/>
+        <!-- Level 2: singles -->
+        <rect x="45" y="130" width="42" height="30" rx="5" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="66" y="149" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">8</text>
+        <rect x="135" y="130" width="42" height="30" rx="5" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="156" y="149" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">4</text>
+        <rect x="245" y="130" width="42" height="30" rx="5" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="266" y="149" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">2</text>
+        <rect x="335" y="130" width="42" height="30" rx="5" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="356" y="149" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">6</text>
+        <!-- merge label -->
+        <text x="5" y="185" fill="#34d399" font-family="Space Grotesk" font-size="10" font-weight="600">MERGE</text>
+        <!-- merged pairs -->
+        <line x1="66" y1="160" x2="95" y2="180" stroke="#34d399" stroke-width="1.5"/>
+        <line x1="156" y1="160" x2="120" y2="180" stroke="#34d399" stroke-width="1.5"/>
+        <line x1="266" y1="160" x2="280" y2="180" stroke="#34d399" stroke-width="1.5"/>
+        <line x1="356" y1="160" x2="320" y2="180" stroke="#34d399" stroke-width="1.5"/>
+        <rect x="60" y="180" width="110" height="30" rx="5" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="90" y="199" fill="#34d399" font-family="JetBrains Mono" font-size="13">4</text>
+        <text x="130" y="199" fill="#34d399" font-family="JetBrains Mono" font-size="13">8</text>
+        <rect x="250" y="180" width="110" height="30" rx="5" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="280" y="199" fill="#34d399" font-family="JetBrains Mono" font-size="13">2</text>
+        <text x="320" y="199" fill="#34d399" font-family="JetBrains Mono" font-size="13">6</text>
+      </svg>
+      <div style="margin-top:0.5rem;font-size:0.8rem;color:var(--green);">Hasil akhir setelah merge: [2, 4, 6, 8] ✓</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Langkah-Langkah Merge Sort</div>
+    <div class="steps-box">
+      <div class="step-item"><div class="step-num">1</div><div><strong>Divide</strong> — Bagi array menjadi dua bagian dari tengah</div></div>
+      <div class="step-item"><div class="step-num">2</div><div><strong>Conquer</strong> — Urutkan bagian kecil secara rekursif</div></div>
+      <div class="step-item"><div class="step-num">3</div><div><strong>Combine</strong> — Gabungkan dua bagian yang sudah terurut</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Implementasi Merge Sort</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — merge_sort.py</div>
+      <pre><span class="kw">def</span> <span class="fn">merge_sort</span>(data):
+    <span class="kw">if</span> len(data) &gt; <span class="num">1</span>:
+        mid = len(data) // <span class="num">2</span>
+        left = data[:mid]
+        right = data[mid:]
+        merge_sort(left)
+        merge_sort(right)
+        i = j = k = <span class="num">0</span>
+        <span class="kw">while</span> i &lt; len(left) <span class="kw">and</span> j &lt; len(right):
+            <span class="kw">if</span> left[i] &lt; right[j]:
+                data[k] = left[i]; i += <span class="num">1</span>
+            <span class="kw">else</span>:
+                data[k] = right[j]; j += <span class="num">1</span>
+            k += <span class="num">1</span>
+        <span class="kw">while</span> i &lt; len(left):
+            data[k] = left[i]; i += <span class="num">1</span>; k += <span class="num">1</span>
+        <span class="kw">while</span> j &lt; len(right):
+            data[k] = right[j]; j += <span class="num">1</span>; k += <span class="num">1</span>
+
+data = [<span class="num">38</span>, <span class="num">27</span>, <span class="num">43</span>, <span class="num">3</span>, <span class="num">9</span>, <span class="num">82</span>, <span class="num">10</span>]
+print(<span class="str">"Sebelum:"</span>, data)
+merge_sort(data)
+print(<span class="str">"Sesudah:"</span>, data)</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — merge_sort_verbose.py (dengan print step)</div>
+      <pre><span class="kw">def</span> <span class="fn">merge_sort</span>(a_list):
+    print(<span class="str">"Splitting "</span>, a_list)
+    <span class="kw">if</span> len(a_list) &gt; <span class="num">1</span>:
+        mid = len(a_list) // <span class="num">2</span>
+        left_half = a_list[:mid]
+        right_half = a_list[mid:]
+        merge_sort(left_half)
+        merge_sort(right_half)
+        i = j = k = <span class="num">0</span>
+        <span class="kw">while</span> i &lt; len(left_half) <span class="kw">and</span> j &lt; len(right_half):
+            <span class="kw">if</span> left_half[i] &lt; right_half[j]:
+                a_list[k] = left_half[i]; i += <span class="num">1</span>
+            <span class="kw">else</span>:
+                a_list[k] = right_half[j]; j += <span class="num">1</span>
+            k += <span class="num">1</span>
+        <span class="kw">while</span> i &lt; len(left_half):
+            a_list[k] = left_half[i]; i += <span class="num">1</span>; k += <span class="num">1</span>
+        <span class="kw">while</span> j &lt; len(right_half):
+            a_list[k] = right_half[j]; j += <span class="num">1</span>; k += <span class="num">1</span>
+    print(<span class="str">"Merging "</span>, a_list)
+
+a = [<span class="num">38</span>,<span class="num">12</span>,<span class="num">65</span>,<span class="num">22</span>,<span class="num">78</span>,<span class="num">25</span>,<span class="num">83</span>,<span class="num">21</span>,<span class="num">90</span>]
+merge_sort(a)</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✏️ Contoh Soal: Merge Sort Descending</div>
+    <div class="info-box amber">Modifikasi program Merge Sort agar dapat mengurutkan data secara <strong>descending</strong>. Ubah kondisi perbandingan dari <code>&lt;</code> menjadi <code>&gt;</code>.</div>
+    <details>
+      <summary>Soal: Urutkan [8, 3, 5, 1, 9] secara descending</summary>
+      <div class="code-wrap"><div class="code-label">🐍 <span>python</span> — soal_merge_sort.py</div>
+      <pre><span class="kw">def</span> <span class="fn">merge_sort</span>(arr):
+    <span class="kw">if</span> len(arr) &gt; <span class="num">1</span>:
+        mid = len(arr) // <span class="num">2</span>
+        left = arr[:mid]; right = arr[mid:]
+        merge_sort(left); merge_sort(right)
+        i = j = k = <span class="num">0</span>
+        <span class="kw">while</span> i &lt; len(left) <span class="kw">and</span> j &lt; len(right):
+            <span class="kw">if</span> left[i] &lt; right[j]:
+                arr[k] = left[i]; i += <span class="num">1</span>
+            <span class="kw">else</span>:
+                arr[k] = right[j]; j += <span class="num">1</span>
+            k += <span class="num">1</span>
+        <span class="kw">while</span> i &lt; len(left): arr[k]=left[i]; i+=<span class="num">1</span>; k+=<span class="num">1</span>
+        <span class="kw">while</span> j &lt; len(right): arr[k]=right[j]; j+=<span class="num">1</span>; k+=<span class="num">1</span>
+
+data = [<span class="num">8</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">1</span>, <span class="num">9</span>]
+merge_sort(data)
+print(data)</pre></div>
+    </details>
+    <details>
+      <summary>Jawaban: Ganti operator &lt; menjadi &gt;</summary>
+      <div class="code-wrap"><div class="code-label">🐍 <span>python</span> — jawaban_merge_sort_desc.py</div>
+      <pre><span class="kw">def</span> <span class="fn">merge_sort</span>(arr):
+    <span class="kw">if</span> len(arr) &gt; <span class="num">1</span>:
+        mid = len(arr) // <span class="num">2</span>
+        left = arr[:mid]; right = arr[mid:]
+        merge_sort(left); merge_sort(right)
+        i = j = k = <span class="num">0</span>
+        <span class="kw">while</span> i &lt; len(left) <span class="kw">and</span> j &lt; len(right):
+            <span class="kw">if</span> left[i] &gt; right[j]:  <span class="cm"># diubah jadi &gt;</span>
+                arr[k] = left[i]; i += <span class="num">1</span>
+            <span class="kw">else</span>:
+                arr[k] = right[j]; j += <span class="num">1</span>
+            k += <span class="num">1</span>
+        <span class="kw">while</span> i &lt; len(left): arr[k]=left[i]; i+=<span class="num">1</span>; k+=<span class="num">1</span>
+        <span class="kw">while</span> j &lt; len(right): arr[k]=right[j]; j+=<span class="num">1</span>; k+=<span class="num">1</span>
+
+data = [<span class="num">8</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">1</span>, <span class="num">9</span>]
+merge_sort(data)
+print(<span class="str">"Hasil sorting descending:"</span>)
+print(data)</pre></div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ QUICK SORT ============ -->
+<div class="page" id="page-quicksort">
+  <div class="page-header">
+    <div class="page-badge badge-violet">Divide &amp; Conquer</div>
+    <h2>Quick Sort</h2>
+    <p class="desc">Algoritma pengurutan menggunakan <strong>pivot</strong> untuk membagi data menjadi dua bagian: elemen lebih kecil dan lebih besar dari pivot.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Visualisasi Quick Sort</div>
+    <div class="diagram">
+      <div class="diagram-title">Quick Sort — [5, 2, 8, 1] dengan pivot = elemen pertama</div>
+      <svg width="420" height="200" viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- original -->
+        <text x="10" y="20" fill="#7a8099" font-family="Space Grotesk" font-size="10">Array:</text>
+        <rect x="70" y="8" width="40" height="30" rx="4" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="90" y="27" fill="#a78bfa" font-family="JetBrains Mono" font-size="13" text-anchor="middle">5</text>
+        <text x="90" y="48" fill="#a78bfa" font-family="Space Grotesk" font-size="9" text-anchor="middle">pivot</text>
+        <rect x="114" y="8" width="40" height="30" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="134" y="27" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">2</text>
+        <rect x="158" y="8" width="40" height="30" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="178" y="27" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">8</text>
+        <rect x="202" y="8" width="40" height="30" rx="4" fill="#1a1e28" stroke="#2a2f3e"/>
+        <text x="222" y="27" fill="#e8eaf0" font-family="JetBrains Mono" font-size="13" text-anchor="middle">1</text>
+        <!-- partition -->
+        <text x="10" y="75" fill="#7a8099" font-family="Space Grotesk" font-size="10">Partition:</text>
+        <!-- left side -->
+        <rect x="70" y="62" width="40" height="30" rx="4" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+        <text x="90" y="81" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">2</text>
+        <rect x="114" y="62" width="40" height="30" rx="4" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+        <text x="134" y="81" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">1</text>
+        <text x="165" y="81" fill="#7a8099" font-family="JetBrains Mono" font-size="16">|</text>
+        <!-- pivot -->
+        <rect x="170" y="62" width="40" height="30" rx="4" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="190" y="81" fill="#a78bfa" font-family="JetBrains Mono" font-size="11" text-anchor="middle">5</text>
+        <text x="215" y="81" fill="#7a8099" font-family="JetBrains Mono" font-size="16">|</text>
+        <!-- right side -->
+        <rect x="220" y="62" width="40" height="30" rx="4" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+        <text x="240" y="81" fill="#fb7185" font-family="JetBrains Mono" font-size="11" text-anchor="middle">8</text>
+        <!-- labels -->
+        <text x="80" y="103" fill="#34d399" font-family="Space Grotesk" font-size="9" text-anchor="middle">&lt; pivot</text>
+        <text x="190" y="103" fill="#a78bfa" font-family="Space Grotesk" font-size="9" text-anchor="middle">pivot</text>
+        <text x="240" y="103" fill="#fb7185" font-family="Space Grotesk" font-size="9" text-anchor="middle">&gt; pivot</text>
+        <!-- recursive -->
+        <text x="10" y="130" fill="#7a8099" font-family="Space Grotesk" font-size="10">Rekursif:</text>
+        <rect x="70" y="118" width="40" height="30" rx="4" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+        <text x="90" y="137" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">1</text>
+        <rect x="114" y="118" width="40" height="30" rx="4" fill="rgba(52,211,153,0.2)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="134" y="137" fill="#34d399" font-family="JetBrains Mono" font-size="11" text-anchor="middle">2</text>
+        <rect x="170" y="118" width="40" height="30" rx="4" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="190" y="137" fill="#a78bfa" font-family="JetBrains Mono" font-size="11" text-anchor="middle">5</text>
+        <rect x="220" y="118" width="40" height="30" rx="4" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+        <text x="240" y="137" fill="#fb7185" font-family="JetBrains Mono" font-size="11" text-anchor="middle">8</text>
+        <!-- final -->
+        <text x="10" y="175" fill="#34d399" font-family="Space Grotesk" font-size="10">Hasil:</text>
+        <rect x="70" y="162" width="40" height="30" rx="4" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+        <text x="90" y="181" fill="#34d399" font-family="JetBrains Mono" font-size="13" text-anchor="middle">1</text>
+        <rect x="114" y="162" width="40" height="30" rx="4" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+        <text x="134" y="181" fill="#34d399" font-family="JetBrains Mono" font-size="13" text-anchor="middle">2</text>
+        <rect x="158" y="162" width="40" height="30" rx="4" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+        <text x="178" y="181" fill="#34d399" font-family="JetBrains Mono" font-size="13" text-anchor="middle">5</text>
+        <rect x="202" y="162" width="40" height="30" rx="4" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+        <text x="222" y="181" fill="#34d399" font-family="JetBrains Mono" font-size="13" text-anchor="middle">8</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Langkah-Langkah Quick Sort</div>
+    <div class="steps-box">
+      <div class="step-item"><div class="step-num">1</div><div><strong>Pilih Pivot</strong> — elemen pertama, terakhir, atau tengah</div></div>
+      <div class="step-item"><div class="step-num">2</div><div><strong>Partition</strong> — pisahkan: data &lt; pivot ke kiri, data &gt; pivot ke kanan</div></div>
+      <div class="step-item"><div class="step-num">3</div><div><strong>Rekursif</strong> — urutkan bagian kiri dan kanan secara rekursif</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Implementasi Quick Sort</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — quick_sort.py</div>
+      <pre><span class="kw">def</span> <span class="fn">quick_sort</span>(data):
+    <span class="kw">if</span> len(data) &lt;= <span class="num">1</span>:
+        <span class="kw">return</span> data
+    pivot = data[<span class="num">0</span>]
+    left = []
+    right = []
+    <span class="kw">for</span> x <span class="kw">in</span> data[<span class="num">1</span>:]:
+        <span class="kw">if</span> x &lt; pivot:
+            left.append(x)
+        <span class="kw">else</span>:
+            right.append(x)
+    <span class="kw">return</span> quick_sort(left) + [pivot] + quick_sort(right)
+
+data = [<span class="num">38</span>, <span class="num">27</span>, <span class="num">43</span>, <span class="num">3</span>, <span class="num">9</span>, <span class="num">82</span>, <span class="num">10</span>]
+print(<span class="str">"Sebelum:"</span>, data)
+hasil = quick_sort(data)
+print(<span class="str">"Sesudah:"</span>, hasil)</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — partition.py (in-place)</div>
+      <pre><span class="kw">def</span> <span class="fn">partition</span>(A, p, q):
+    x = A[p]  <span class="cm"># pivot</span>
+    i = p
+    <span class="kw">for</span> j <span class="kw">in</span> range(p+<span class="num">1</span>, q+<span class="num">1</span>):
+        <span class="kw">if</span> A[j] &lt;= x:
+            i = i + <span class="num">1</span>
+            A[i], A[j] = A[j], A[i]
+        print(A)
+    A[p], A[i] = A[i], A[p]
+    <span class="kw">return</span> i
+
+a = [<span class="num">37</span>,<span class="num">83</span>,<span class="num">10</span>,<span class="num">1</span>,<span class="num">45</span>,<span class="num">25</span>,<span class="num">12</span>,<span class="num">90</span>,<span class="num">54</span>]
+partition(a, <span class="num">0</span>, len(a)-<span class="num">1</span>)
+print(a)</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✏️ Contoh Soal</div>
+    <details>
+      <summary>Urutkan [12, 3, 18, 6, 10] — tampilkan sebelum dan sesudah ascending</summary>
+      <div class="code-wrap"><div class="code-label">🐍 <span>python</span></div>
+      <pre><span class="kw">def</span> <span class="fn">quick_sort</span>(arr):
+    <span class="kw">if</span> len(arr) &lt;= <span class="num">1</span>:
+        <span class="kw">return</span> arr
+    pivot = arr[len(arr) // <span class="num">2</span>]
+    left = [x <span class="kw">for</span> x <span class="kw">in</span> arr <span class="kw">if</span> x &lt; pivot]
+    middle = [x <span class="kw">for</span> x <span class="kw">in</span> arr <span class="kw">if</span> x == pivot]
+    right = [x <span class="kw">for</span> x <span class="kw">in</span> arr <span class="kw">if</span> x &gt; pivot]
+    <span class="kw">return</span> quick_sort(left) + middle + quick_sort(right)
+
+data = [<span class="num">12</span>, <span class="num">3</span>, <span class="num">18</span>, <span class="num">6</span>, <span class="num">10</span>]
+print(<span class="str">"Data sebelum sorting:"</span>)
+print(data)
+hasil = quick_sort(data)
+print(<span class="str">"\nData setelah sorting:"</span>)
+print(hasil)</pre></div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ COUNTING SORT ============ -->
+<div class="page" id="page-counting">
+  <div class="page-header">
+    <div class="page-badge badge-teal">Non-Comparison Sort</div>
+    <h2>Counting Sort</h2>
+    <p class="desc">Algoritma pengurutan yang bekerja dengan <strong>menghitung jumlah kemunculan</strong> setiap elemen. Tidak membandingkan elemen — cocok untuk bilangan bulat dengan range kecil.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Visualisasi Counting Sort</div>
+    <div class="diagram">
+      <div class="diagram-title">Counting Sort — [4, 2, 2, 8, 3, 3, 1]</div>
+      <svg width="420" height="180" viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg">
+        <!-- Step 1: input -->
+        <text x="5" y="20" fill="#7a8099" font-family="Space Grotesk" font-size="10">Input:</text>
+        <rect x="60" y="7" width="34" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="77" y="24" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">4</text>
+        <rect x="97" y="7" width="34" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="114" y="24" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">2</text>
+        <rect x="134" y="7" width="34" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="151" y="24" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">2</text>
+        <rect x="171" y="7" width="34" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="188" y="24" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">8</text>
+        <rect x="208" y="7" width="34" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="225" y="24" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">3</text>
+        <rect x="245" y="7" width="34" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="262" y="24" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">3</text>
+        <rect x="282" y="7" width="34" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="299" y="24" fill="#e8eaf0" font-family="JetBrains Mono" font-size="12" text-anchor="middle">1</text>
+        <!-- Step 2: count array -->
+        <text x="5" y="65" fill="#7a8099" font-family="Space Grotesk" font-size="10">Count[]:</text>
+        <rect x="60" y="52" width="34" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="77" y="69" fill="#7a8099" font-family="JetBrains Mono" font-size="11" text-anchor="middle">0</text><text x="77" y="88" fill="#7a8099" font-family="JetBrains Mono" font-size="9" text-anchor="middle">idx 0</text>
+        <rect x="97" y="52" width="34" height="26" rx="3" fill="rgba(108,127,255,0.1)" stroke="#6c7fff"/><text x="114" y="69" fill="#6c7fff" font-family="JetBrains Mono" font-size="11" text-anchor="middle">1</text><text x="114" y="88" fill="#7a8099" font-family="JetBrains Mono" font-size="9" text-anchor="middle">idx 1</text>
+        <rect x="134" y="52" width="34" height="26" rx="3" fill="rgba(108,127,255,0.1)" stroke="#6c7fff"/><text x="151" y="69" fill="#6c7fff" font-family="JetBrains Mono" font-size="11" text-anchor="middle">2</text><text x="151" y="88" fill="#7a8099" font-family="JetBrains Mono" font-size="9" text-anchor="middle">idx 2</text>
+        <rect x="171" y="52" width="34" height="26" rx="3" fill="rgba(108,127,255,0.1)" stroke="#6c7fff"/><text x="188" y="69" fill="#6c7fff" font-family="JetBrains Mono" font-size="11" text-anchor="middle">2</text><text x="188" y="88" fill="#7a8099" font-family="JetBrains Mono" font-size="9" text-anchor="middle">idx 3</text>
+        <rect x="208" y="52" width="34" height="26" rx="3" fill="rgba(108,127,255,0.1)" stroke="#6c7fff"/><text x="225" y="69" fill="#6c7fff" font-family="JetBrains Mono" font-size="11" text-anchor="middle">1</text><text x="225" y="88" fill="#7a8099" font-family="JetBrains Mono" font-size="9" text-anchor="middle">idx 4</text>
+        <rect x="245" y="52" width="34" height="26" rx="3" fill="#1a1e28" stroke="#2a2f3e"/><text x="262" y="69" fill="#7a8099" font-family="JetBrains Mono" font-size="11" text-anchor="middle">0</text><text x="262" y="88" fill="#7a8099" font-family="JetBrains Mono" font-size="9" text-anchor="middle">idx 5-7</text>
+        <rect x="282" y="52" width="34" height="26" rx="3" fill="rgba(108,127,255,0.1)" stroke="#6c7fff"/><text x="299" y="69" fill="#6c7fff" font-family="JetBrains Mono" font-size="11" text-anchor="middle">1</text><text x="299" y="88" fill="#7a8099" font-family="JetBrains Mono" font-size="9" text-anchor="middle">idx 8</text>
+        <!-- output row -->
+        <text x="5" y="135" fill="#34d399" font-family="Space Grotesk" font-size="10">Output:</text>
+        <rect x="60" y="122" width="34" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="77" y="139" fill="#34d399" font-family="JetBrains Mono" font-size="12" text-anchor="middle">1</text>
+        <rect x="97" y="122" width="34" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="114" y="139" fill="#34d399" font-family="JetBrains Mono" font-size="12" text-anchor="middle">2</text>
+        <rect x="134" y="122" width="34" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="151" y="139" fill="#34d399" font-family="JetBrains Mono" font-size="12" text-anchor="middle">2</text>
+        <rect x="171" y="122" width="34" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="188" y="139" fill="#34d399" font-family="JetBrains Mono" font-size="12" text-anchor="middle">3</text>
+        <rect x="208" y="122" width="34" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="225" y="139" fill="#34d399" font-family="JetBrains Mono" font-size="12" text-anchor="middle">3</text>
+        <rect x="245" y="122" width="34" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="262" y="139" fill="#34d399" font-family="JetBrains Mono" font-size="12" text-anchor="middle">4</text>
+        <rect x="282" y="122" width="34" height="26" rx="3" fill="rgba(52,211,153,0.12)" stroke="#34d399"/><text x="299" y="139" fill="#34d399" font-family="JetBrains Mono" font-size="12" text-anchor="middle">8</text>
+        <text x="5" y="175" fill="#7a8099" font-family="Space Grotesk" font-size="9">Cara kerja: hitung kemunculan tiap angka di array count, lalu rekonstruksi urutan</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Kelebihan dan Kekurangan</div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">✅</div>
+        <h4>Kelebihan</h4>
+        <p>Cepat, tidak pakai perbandingan, stabil (stable sort), cocok untuk integer dengan range kecil.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚠️</div>
+        <h4>Kekurangan</h4>
+        <p>Butuh memori tambahan, tidak cocok untuk range data besar, hanya efektif untuk data integer.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Implementasi Counting Sort</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — counting_sort.py</div>
+      <pre><span class="kw">def</span> <span class="fn">counting_sort</span>(arr):
+    max_val = max(arr)
+    count = [<span class="num">0</span>] * (max_val + <span class="num">1</span>)
+    <span class="kw">for</span> num <span class="kw">in</span> arr:
+        count[num] += <span class="num">1</span>
+    sorted_arr = []
+    <span class="kw">for</span> i <span class="kw">in</span> range(len(count)):
+        <span class="kw">while</span> count[i] &gt; <span class="num">0</span>:
+            sorted_arr.append(i)
+            count[i] -= <span class="num">1</span>
+    <span class="kw">return</span> sorted_arr
+
+data = [<span class="num">4</span>, <span class="num">2</span>, <span class="num">2</span>, <span class="num">8</span>, <span class="num">3</span>, <span class="num">3</span>, <span class="num">1</span>]
+hasil = counting_sort(data)
+print(<span class="str">"Data sebelum sorting:"</span>, data)
+print(<span class="str">"Data setelah sorting:"</span>, hasil)</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✏️ Contoh Soal</div>
+    <details>
+      <summary>1. Urutkan [7, 3, 5, 2, 2, 8, 1] secara ascending dengan Counting Sort</summary>
+      <div class="code-wrap"><div class="code-label">🐍 <span>python</span></div>
+      <pre><span class="kw">def</span> <span class="fn">counting_sort</span>(arr):
+    max_val = max(arr)
+    count = [<span class="num">0</span>] * (max_val + <span class="num">1</span>)
+    <span class="kw">for</span> num <span class="kw">in</span> arr: count[num] += <span class="num">1</span>
+    sorted_arr = []
+    <span class="kw">for</span> i <span class="kw">in</span> range(len(count)):
+        <span class="kw">while</span> count[i] &gt; <span class="num">0</span>:
+            sorted_arr.append(i); count[i] -= <span class="num">1</span>
+    <span class="kw">return</span> sorted_arr
+
+data = [<span class="num">7</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">2</span>, <span class="num">2</span>, <span class="num">8</span>, <span class="num">1</span>]
+hasil = counting_sort(data)
+print(<span class="str">"Data setelah sorting :"</span>, hasil)</pre></div>
+    </details>
+    <details>
+      <summary>2. Urutkan [4, 6, 1, 3, 6, 2, 1, 5] — tampilkan sebelum dan sesudah</summary>
+      <div class="code-wrap"><div class="code-label">🐍 <span>python</span></div>
+      <pre><span class="kw">def</span> <span class="fn">counting_sort</span>(arr):
+    max_val = max(arr)
+    count = [<span class="num">0</span>] * (max_val + <span class="num">1</span>)
+    <span class="kw">for</span> num <span class="kw">in</span> arr: count[num] += <span class="num">1</span>
+    sorted_arr = []
+    <span class="kw">for</span> i <span class="kw">in</span> range(len(count)):
+        <span class="kw">while</span> count[i] &gt; <span class="num">0</span>:
+            sorted_arr.append(i); count[i] -= <span class="num">1</span>
+    <span class="kw">return</span> sorted_arr
+
+data = [<span class="num">4</span>, <span class="num">6</span>, <span class="num">1</span>, <span class="num">3</span>, <span class="num">6</span>, <span class="num">2</span>, <span class="num">1</span>, <span class="num">5</span>]
+hasil = counting_sort(data)
+print(<span class="str">"Data sebelum sorting :"</span>, data)
+print(<span class="str">"Data setelah sorting :"</span>, hasil)</pre></div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ LINKED LIST ============ -->
+<div class="page" id="page-linkedlist">
+  <div class="page-header">
+    <div class="page-badge badge-green">Struktur Data</div>
+    <h2>Linked List</h2>
+    <p class="desc">Struktur data linear yang terdiri dari kumpulan <strong>node</strong> yang saling terhubung melalui pointer.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Visualisasi Linked List</div>
+    <div class="diagram">
+      <div class="diagram-title">Tiga Jenis Linked List</div>
+      <svg width="480" height="200" viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Singly Linked List -->
+        <text x="5" y="22" fill="#6c7fff" font-family="Space Grotesk" font-size="11" font-weight="700">Singly Linked List</text>
+        <!-- Node 1 -->
+        <rect x="5" y="28" width="48" height="30" rx="3" fill="rgba(108,127,255,0.1)" stroke="#6c7fff"/>
+        <line x1="37" y1="28" x2="37" y2="58" stroke="#2a2f3e" stroke-width="1"/>
+        <text x="20" y="47" fill="#6c7fff" font-family="JetBrains Mono" font-size="11" text-anchor="middle">10</text>
+        <text x="44" y="47" fill="#7a8099" font-family="JetBrains Mono" font-size="9" text-anchor="middle">→</text>
+        <line x1="53" y1="43" x2="75" y2="43" stroke="#34d399" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <!-- Node 2 -->
+        <rect x="77" y="28" width="48" height="30" rx="3" fill="rgba(108,127,255,0.1)" stroke="#6c7fff"/>
+        <line x1="109" y1="28" x2="109" y2="58" stroke="#2a2f3e" stroke-width="1"/>
+        <text x="92" y="47" fill="#6c7fff" font-family="JetBrains Mono" font-size="11" text-anchor="middle">20</text>
+        <text x="116" y="47" fill="#7a8099" font-family="JetBrains Mono" font-size="9" text-anchor="middle">→</text>
+        <line x1="125" y1="43" x2="147" y2="43" stroke="#34d399" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <!-- Node 3 -->
+        <rect x="149" y="28" width="48" height="30" rx="3" fill="rgba(108,127,255,0.1)" stroke="#6c7fff"/>
+        <line x1="181" y1="28" x2="181" y2="58" stroke="#2a2f3e" stroke-width="1"/>
+        <text x="164" y="47" fill="#6c7fff" font-family="JetBrains Mono" font-size="11" text-anchor="middle">30</text>
+        <text x="190" y="47" fill="#fb7185" font-family="JetBrains Mono" font-size="9" text-anchor="middle">∅</text>
+        <text x="240" y="47" fill="#7a8099" font-family="Space Grotesk" font-size="9">→ None (akhir)</text>
+
+        <!-- Doubly Linked List -->
+        <text x="5" y="88" fill="#22d3ee" font-family="Space Grotesk" font-size="11" font-weight="700">Doubly Linked List</text>
+        <rect x="5" y="93" width="60" height="30" rx="3" fill="rgba(34,211,238,0.08)" stroke="#22d3ee"/>
+        <text x="35" y="112" fill="#22d3ee" font-family="JetBrains Mono" font-size="11" text-anchor="middle">10</text>
+        <text x="8" y="109" fill="#7a8099" font-family="JetBrains Mono" font-size="8">∅ ←</text>
+        <text x="50" y="109" fill="#7a8099" font-family="JetBrains Mono" font-size="8">→</text>
+        <line x1="65" y1="108" x2="87" y2="108" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="87" y1="115" x2="65" y2="115" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <rect x="90" y="93" width="60" height="30" rx="3" fill="rgba(34,211,238,0.08)" stroke="#22d3ee"/>
+        <text x="120" y="112" fill="#22d3ee" font-family="JetBrains Mono" font-size="11" text-anchor="middle">20</text>
+        <line x1="150" y1="108" x2="172" y2="108" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="172" y1="115" x2="150" y2="115" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <rect x="175" y="93" width="60" height="30" rx="3" fill="rgba(34,211,238,0.08)" stroke="#22d3ee"/>
+        <text x="205" y="112" fill="#22d3ee" font-family="JetBrains Mono" font-size="11" text-anchor="middle">30</text>
+        <text x="225" y="112" fill="#fb7185" font-family="JetBrains Mono" font-size="8">→ ∅</text>
+
+        <!-- Circular Linked List -->
+        <text x="5" y="155" fill="#f472b6" font-family="Space Grotesk" font-size="11" font-weight="700">Circular Linked List</text>
+        <rect x="5" y="160" width="48" height="30" rx="3" fill="rgba(244,114,182,0.08)" stroke="#f472b6"/>
+        <text x="29" y="179" fill="#f472b6" font-family="JetBrains Mono" font-size="11" text-anchor="middle">10</text>
+        <line x1="53" y1="175" x2="75" y2="175" stroke="#f472b6" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <rect x="77" y="160" width="48" height="30" rx="3" fill="rgba(244,114,182,0.08)" stroke="#f472b6"/>
+        <text x="101" y="179" fill="#f472b6" font-family="JetBrains Mono" font-size="11" text-anchor="middle">20</text>
+        <line x1="125" y1="175" x2="147" y2="175" stroke="#f472b6" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <rect x="149" y="160" width="48" height="30" rx="3" fill="rgba(244,114,182,0.08)" stroke="#f472b6"/>
+        <text x="173" y="179" fill="#f472b6" font-family="JetBrains Mono" font-size="11" text-anchor="middle">30</text>
+        <!-- circular arrow -->
+        <path d="M 197 175 C 220 175 220 200 173 200 C 80 200 5 200 5 190" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr4)"/>
+        <text x="220" y="195" fill="#f472b6" font-family="Space Grotesk" font-size="9">kembali ke awal</text>
+
+        <defs>
+          <marker id="arr1" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#34d399"/></marker>
+          <marker id="arr2" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#22d3ee"/></marker>
+          <marker id="arr3" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M5,0 L5,5 L0,2.5 z" fill="#22d3ee"/></marker>
+          <marker id="arr4" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#f472b6"/></marker>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Kelebihan &amp; Kekurangan</div>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">✅</div><h4>Kelebihan</h4><p>Ukuran fleksibel, mudah menambah/hapus data, tidak perlu alokasi memori berurutan.</p></div>
+      <div class="card"><div class="card-icon">⚠️</div><h4>Kekurangan</h4><p>Memori tambahan untuk pointer, akses lebih lambat dari array, tidak bisa akses langsung via index.</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Implementasi Singly Linked List</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — singly_linked_list.py</div>
+      <pre><span class="cm"># Membuat class Node</span>
+<span class="kw">class</span> <span class="fn">Node</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, data):
+        self.data = data
+        self.next = <span class="kw">None</span>
+
+<span class="cm"># Membuat class LinkedList</span>
+<span class="kw">class</span> <span class="fn">LinkedList</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.head = <span class="kw">None</span>
+
+    <span class="kw">def</span> <span class="fn">tambah_data</span>(self, data):
+        node_baru = Node(data)
+        <span class="kw">if</span> self.head <span class="kw">is None</span>:
+            self.head = node_baru
+        <span class="kw">else</span>:
+            current = self.head
+            <span class="kw">while</span> current.next:
+                current = current.next
+            current.next = node_baru
+
+    <span class="kw">def</span> <span class="fn">tampilkan</span>(self):
+        current = self.head
+        <span class="kw">while</span> current:
+            print(current.data, end=<span class="str">" -> "</span>)
+            current = current.next
+        print(<span class="str">"None"</span>)
+
+ll = LinkedList()
+ll.tambah_data(<span class="num">10</span>)
+ll.tambah_data(<span class="num">20</span>)
+ll.tambah_data(<span class="num">30</span>)
+ll.tampilkan()</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — node_class.py</div>
+      <pre><span class="kw">class</span> <span class="fn">node</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, data):
+        self.data = data
+        self.next = <span class="kw">None</span>
+    <span class="kw">def</span> <span class="fn">getData</span>(self): <span class="kw">return</span> self.data
+    <span class="kw">def</span> <span class="fn">getNext</span>(self): <span class="kw">return</span> self.next
+    <span class="kw">def</span> <span class="fn">setdata</span>(self, databaru): self.data = databaru
+    <span class="kw">def</span> <span class="fn">setnext</span>(self, nextbaru): self.next = nextbaru</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — linkedlist_class.py</div>
+      <pre><span class="kw">class</span> <span class="fn">linkedlist</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.head = <span class="kw">None</span>
+    <span class="kw">def</span> <span class="fn">isEmpty</span>(self):
+        <span class="kw">return</span> self.head == <span class="kw">None</span>
+    <span class="kw">def</span> <span class="fn">addnode</span>(self, data):
+        temp = node(data)
+        temp.setnext(self.head)
+        self.head = temp
+    <span class="kw">def</span> <span class="fn">__str__</span>(self):
+        current = self.head
+        tmp = <span class="str">""</span>
+        <span class="kw">while</span> current != <span class="kw">None</span>:
+            tmp += str(current.getData()) + <span class="str">" "</span>
+            current = current.getNext()
+        tmp = <span class="str">"["</span> + tmp + <span class="str">"]"</span>
+        <span class="kw">return</span> tmp
+
+kereta = linkedlist()
+kereta.isEmpty()
+kereta.addnode(<span class="num">40</span>)
+print(kereta.head.getData())
+kereta.addnode(<span class="num">20</span>)
+print(kereta.head.getData())
+kereta.addnode(<span class="num">45</span>)
+print(kereta.head.getData())
+print(kereta)</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✏️ Contoh Soal</div>
+    <details>
+      <summary>Tambahkan "Andi", "Budi", "Citra" ke Linked List, tampilkan isinya</summary>
+      <div class="code-wrap"><div class="code-label">🐍 <span>python</span></div>
+      <pre><span class="kw">class</span> <span class="fn">Node</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, data):
+        self.data = data; self.next = <span class="kw">None</span>
+
+<span class="kw">class</span> <span class="fn">LinkedList</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.head = <span class="kw">None</span>
+    <span class="kw">def</span> <span class="fn">tambah_data</span>(self, data):
+        node_baru = Node(data)
+        <span class="kw">if</span> self.head <span class="kw">is None</span>:
+            self.head = node_baru
+        <span class="kw">else</span>:
+            current = self.head
+            <span class="kw">while</span> current.next: current = current.next
+            current.next = node_baru
+    <span class="kw">def</span> <span class="fn">tampilkan</span>(self):
+        current = self.head
+        <span class="kw">while</span> current:
+            print(current.data, end=<span class="str">" -> "</span>)
+            current = current.next
+        print(<span class="str">"None"</span>)
+
+ll = LinkedList()
+ll.tambah_data(<span class="str">"Andi"</span>)
+ll.tambah_data(<span class="str">"Budi"</span>)
+ll.tambah_data(<span class="str">"Citra"</span>)
+ll.tampilkan()</pre></div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ TREE ============ -->
+<div class="page" id="page-tree">
+  <div class="page-header">
+    <div class="page-badge badge-amber">Struktur Data</div>
+    <h2>Tree</h2>
+    <p class="desc">Struktur data <strong>non-linear</strong> yang terdiri dari kumpulan node membentuk hierarki. Digunakan untuk folder, organisasi, database, AI, dan lainnya.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Visualisasi Binary Tree</div>
+    <div class="diagram">
+      <div style="display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;align-items:flex-start;">
+        <div>
+          <div class="diagram-title">Struktur Dasar Tree</div>
+          <svg width="240" height="200" viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- edges -->
+            <line x1="120" y1="45" x2="70" y2="90" stroke="#2a2f3e" stroke-width="1.5"/>
+            <line x1="120" y1="45" x2="170" y2="90" stroke="#2a2f3e" stroke-width="1.5"/>
+            <line x1="70" y1="115" x2="40" y2="155" stroke="#2a2f3e" stroke-width="1.5"/>
+            <line x1="70" y1="115" x2="100" y2="155" stroke="#2a2f3e" stroke-width="1.5"/>
+            <!-- Root A -->
+            <circle cx="120" cy="28" r="18" fill="rgba(108,127,255,0.2)" stroke="#6c7fff" stroke-width="2"/>
+            <text x="120" y="33" fill="#6c7fff" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">A</text>
+            <text x="148" y="18" fill="#6c7fff" font-family="Space Grotesk" font-size="9">Root</text>
+            <!-- B -->
+            <circle cx="70" cy="105" r="18" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.5"/>
+            <text x="70" y="110" fill="#34d399" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">B</text>
+            <!-- C -->
+            <circle cx="170" cy="105" r="18" fill="#1a1e28" stroke="#2a2f3e" stroke-width="1.5"/>
+            <text x="170" y="110" fill="#e8eaf0" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">C</text>
+            <text x="196" y="115" fill="#fbbf24" font-family="Space Grotesk" font-size="9">Leaf</text>
+            <!-- D -->
+            <circle cx="40" cy="168" r="18" fill="#1a1e28" stroke="#2a2f3e" stroke-width="1.5"/>
+            <text x="40" y="173" fill="#e8eaf0" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">D</text>
+            <text x="0" y="178" fill="#fbbf24" font-family="Space Grotesk" font-size="9">Leaf</text>
+            <!-- E -->
+            <circle cx="100" cy="168" r="18" fill="#1a1e28" stroke="#2a2f3e" stroke-width="1.5"/>
+            <text x="100" y="173" fill="#e8eaf0" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">E</text>
+            <text x="118" y="178" fill="#fbbf24" font-family="Space Grotesk" font-size="9">Leaf</text>
+            <!-- labels -->
+            <text x="36" y="125" fill="#7a8099" font-family="Space Grotesk" font-size="8">Parent B</text>
+          </svg>
+        </div>
+        <div style="font-size:0.83rem;color:var(--muted);line-height:2.2;margin-top:1rem;">
+          <div style="color:var(--accent);">A = Root</div>
+          <div>B, C = Child dari A</div>
+          <div>D, E = Child dari B</div>
+          <div style="color:var(--amber);">C, D, E = Leaf (tidak punya anak)</div>
+          <div style="margin-top:0.5rem;color:var(--text);">Height = 3 level</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Istilah-Istilah pada Tree</div>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">🌱</div><h4>Root</h4><p>Node pertama/paling atas. Contoh: A</p></div>
+      <div class="card"><div class="card-icon">👆</div><h4>Parent</h4><p>Node yang memiliki child. A adalah parent dari B dan C.</p></div>
+      <div class="card"><div class="card-icon">👶</div><h4>Child</h4><p>Node yang berada di bawah parent. B dan C adalah child dari A.</p></div>
+      <div class="card"><div class="card-icon">🍃</div><h4>Leaf</h4><p>Node yang tidak memiliki child. Contoh: D, E, C.</p></div>
+      <div class="card"><div class="card-icon">📏</div><h4>Height</h4><p>Jumlah level maksimum pada tree.</p></div>
+      <div class="card"><div class="card-icon">🌿</div><h4>Subtree</h4><p>Bagian tree yang menjadi cabang dari node tertentu.</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Traversal pada Tree</div>
+    <div class="diagram">
+      <div class="diagram-title">Tiga Jenis Traversal pada Binary Tree</div>
+      <div style="display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="font-size:0.78rem;color:var(--accent);margin-bottom:0.5rem;font-weight:600;">PREORDER</div>
+          <div style="font-size:0.75rem;color:var(--muted);">Root → Left → Right</div>
+          <div style="font-size:0.9rem;color:var(--text);margin-top:0.3rem;font-family:'JetBrains Mono';">A → B → C</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:0.78rem;color:var(--green);margin-bottom:0.5rem;font-weight:600;">INORDER</div>
+          <div style="font-size:0.75rem;color:var(--muted);">Left → Root → Right</div>
+          <div style="font-size:0.9rem;color:var(--text);margin-top:0.3rem;font-family:'JetBrains Mono';">B → A → C</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:0.78rem;color:var(--amber);margin-bottom:0.5rem;font-weight:600;">POSTORDER</div>
+          <div style="font-size:0.75rem;color:var(--muted);">Left → Right → Root</div>
+          <div style="font-size:0.9rem;color:var(--text);margin-top:0.3rem;font-family:'JetBrains Mono';">B → C → A</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Class BinaryTree</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — binary_tree_class.py</div>
+      <pre><span class="kw">class</span> <span class="fn">BinaryTree</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, root):
+        self.key = root
+        self.leftChild = <span class="kw">None</span>
+        self.rightChild = <span class="kw">None</span></pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — insert_left.py</div>
+      <pre><span class="kw">def</span> <span class="fn">insertLeft</span>(self, new_node):
+    <span class="kw">if</span> self.leftChild == <span class="kw">None</span>:
+        self.leftChild = BinaryTree(new_node)
+    <span class="kw">else</span>:
+        t = BinaryTree(new_node)
+        t.leftChild = self.leftChild
+        self.leftChild = t</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — insert_right.py</div>
+      <pre><span class="kw">def</span> <span class="fn">insertRight</span>(self, new_node):
+    <span class="kw">if</span> self.rightChild == <span class="kw">None</span>:
+        self.rightChild = BinaryTree(new_node)
+    <span class="kw">else</span>:
+        t = BinaryTree(new_node)
+        t.rightChild = self.rightChild
+        self.rightChild = t</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Contoh Program Binary Tree</div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — binary_tree_full.py</div>
+      <pre><span class="kw">class</span> <span class="fn">BinaryTree</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, root):
+        self.key = root
+        self.leftChild = <span class="kw">None</span>
+        self.rightChild = <span class="kw">None</span>
+
+    <span class="kw">def</span> <span class="fn">insertLeft</span>(self, new_node):
+        <span class="kw">if</span> self.leftChild == <span class="kw">None</span>:
+            self.leftChild = BinaryTree(new_node)
+        <span class="kw">else</span>:
+            t = BinaryTree(new_node)
+            t.leftChild = self.leftChild
+            self.leftChild = t
+
+    <span class="kw">def</span> <span class="fn">insertRight</span>(self, new_node):
+        <span class="kw">if</span> self.rightChild == <span class="kw">None</span>:
+            self.rightChild = BinaryTree(new_node)
+        <span class="kw">else</span>:
+            t = BinaryTree(new_node)
+            t.rightChild = self.rightChild
+            self.rightChild = t
+
+    <span class="kw">def</span> <span class="fn">getLeftChild</span>(self): <span class="kw">return</span> self.leftChild
+    <span class="kw">def</span> <span class="fn">getRightChild</span>(self): <span class="kw">return</span> self.rightChild
+    <span class="kw">def</span> <span class="fn">getRootVal</span>(self): <span class="kw">return</span> self.key
+
+<span class="cm"># Membuat root</span>
+tree = BinaryTree(<span class="str">"A"</span>)
+tree.insertLeft(<span class="str">"B"</span>)
+tree.insertRight(<span class="str">"C"</span>)
+
+print(<span class="str">"Root :"</span>, tree.getRootVal())
+print(<span class="str">"Left Child :"</span>, tree.getLeftChild().getRootVal())
+print(<span class="str">"Right Child :"</span>, tree.getRightChild().getRootVal())</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label">🐍 <span>python</span> — binary_tree_3_level.py</div>
+      <pre><span class="cm"># Membuat tree lebih dalam: A → B (kiri), C (kanan); B → D (kiri)</span>
+tree = BinaryTree(<span class="str">"A"</span>)
+tree.insertLeft(<span class="str">"B"</span>)
+tree.insertRight(<span class="str">"C"</span>)
+tree.getLeftChild().insertLeft(<span class="str">"D"</span>)
+
+print(<span class="str">"Root :"</span>, tree.getRootVal())
+print(<span class="str">"Left Child :"</span>, tree.getLeftChild().getRootVal())
+print(<span class="str">"Right Child :"</span>, tree.getRightChild().getRootVal())
+print(<span class="str">"Child dari B :"</span>, tree.getLeftChild().getLeftChild().getRootVal())</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✏️ Contoh Soal</div>
+    <details>
+      <summary>Buat Binary Tree A → B (kiri), C (kanan). Tampilkan Root, Left Child, Right Child.</summary>
+      <div class="code-wrap"><div class="code-label">🐍 <span>python</span></div>
+      <pre><span class="kw">class</span> <span class="fn">BinaryTree</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, root):
+        self.key = root
+        self.leftChild = <span class="kw">None</span>
+        self.rightChild = <span class="kw">None</span>
+    <span class="kw">def</span> <span class="fn">insertLeft</span>(self, new_node):
+        <span class="kw">if</span> self.leftChild == <span class="kw">None</span>:
+            self.leftChild = BinaryTree(new_node)
+        <span class="kw">else</span>:
+            t = BinaryTree(new_node)
+            t.leftChild = self.leftChild
+            self.leftChild = t
+    <span class="kw">def</span> <span class="fn">insertRight</span>(self, new_node):
+        <span class="kw">if</span> self.rightChild == <span class="kw">None</span>:
+            self.rightChild = BinaryTree(new_node)
+        <span class="kw">else</span>:
+            t = BinaryTree(new_node)
+            t.rightChild = self.rightChild
+            self.rightChild = t
+    <span class="kw">def</span> <span class="fn">getLeftChild</span>(self): <span class="kw">return</span> self.leftChild
+    <span class="kw">def</span> <span class="fn">getRightChild</span>(self): <span class="kw">return</span> self.rightChild
+    <span class="kw">def</span> <span class="fn">getRootVal</span>(self): <span class="kw">return</span> self.key
+
+tree = BinaryTree(<span class="str">"A"</span>)
+tree.insertLeft(<span class="str">"B"</span>)
+tree.insertRight(<span class="str">"C"</span>)
+
+print(<span class="str">"Root :"</span>, tree.getRootVal())
+print(<span class="str">"Left Child :"</span>, tree.getLeftChild().getRootVal())
+print(<span class="str">"Right Child :"</span>, tree.getRightChild().getRootVal())</pre></div>
+    </details>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Rangkuman Struktur Data · Gebriela
+</footer>
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelector('[data-page="' + name + '"]').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
