@@ -1,0 +1,1 @@
+# strukdat_catatan_gebriela
